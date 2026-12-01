@@ -12,6 +12,10 @@ Meine persönliche Bewerbungs-Website für eine Ausbildung zum **Fachinformatike
 - Interaktives Terminal (`help`, `projekte`, `ping hamburg` …)
 - Lebenslauf als PDF zum Herunterladen (öffentliche Version ohne Adresse und Telefonnummer)
 - Profilfoto, dessen Rand in Partikel zerfällt – unter der Maus setzt es sich zusammen und wird farbig
+- Mehrere Seiten statt einer langen: Start mit „Auf einen Blick“, eigene Seiten für Über mich, Plan, Kenntnisse, Projekte, Terminal und Kontakt
+- Jede Seite: Brotkrumen, „Kurz gesagt“, Lesezeit, „Weiter“-Karten; Modus „Nur das Wichtigste“ (Taste K)
+- Weiche Übergänge zwischen den Seiten (View Transitions) und sofortiges Öffnen beim Zeigen auf einen Link (Speculation Rules)
+- Ein Schalter hält alle Animationen an (WCAG 2.2.2), die Wahl bleibt gespeichert
 - Menü fürs Handy, Fortschrittslinie beim Scrollen, eigene 404-Seite, Vorschaubild für LinkedIn
 - Lebenslauf auf Deutsch und Englisch – der Link folgt der gewählten Sprache
 - Funktioniert offline (Service Worker) und lässt sich wie eine App installieren
@@ -25,7 +29,10 @@ Meine persönliche Bewerbungs-Website für eine Ausbildung zum **Fachinformatike
 ## Aufbau
 
 ```
-index.html                  Inhalt (DE + EN)
+index.html                  Start: Hero, „Auf einen Blick“, alle Seiten (DE + EN)
+ueber-mich.html, plan.html, kenntnisse.html, projekte.html, terminal.html, kontakt.html
+projekt-laptop.html, projekt-wallpaper.html, projekt-bankai.html   Projektseiten
+sitemap.xml, robots.txt     für Suchmaschinen
 404.html                    Seite für falsche Adressen
 css/style.css               Gestaltung
 js/main.js                  Sprache, Terminal, Slider, Partikel-Animationen

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!--
+     .-""""-.
+   .'  .--.  '.      Hallo! Sie lesen den Quelltext?
+  /   /  _ \   \     Dann sind wir schon zu zweit.
+ |   |  (_) |   |
+  \   '.__.'   /     Bohdan Krasokha · angehender Fachinformatiker für Systemintegration
+   '.        .'      Kein Framework, keine Vorlage: HTML, CSS, JavaScript – Code zusammen mit KI (Claude).
+     '-....-'
+
+     Lebenslauf im Terminal:   curl https://skv1ce.github.io/cv-website/lebenslauf.txt
+     Im Browser:               F12 → Konsole → hire()
+-->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Security: only this site may load scripts, styles, fonts and images. No trackers, no third parties. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SaRnxOEmtsNYISrKZ9FdOe0IikAifCowSHYOMqHTZY8=' 'sha256-Yg48HoCuN/+39EMnzHFa3hWCXf36PI+HyaU2z8MN5Vw=' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Über mich – Bohdan Krasokha</title>
+    <meta name="description" content="Über Bohdan Krasokha: vom Videoschnitt und dem Bau in Polen zur IT in Hamburg.">
+    <meta name="author" content="Bohdan Krasokha">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Über mich – Bohdan Krasokha">
+    <meta property="og:description" content="Vom Videoschnitt und dem Bau in Polen zur IT in Hamburg – und wie ich lerne.">
+    <meta property="og:url" content="https://skv1ce.github.io/cv-website/ueber-mich.html">
+    <meta property="og:image" content="https://skv1ce.github.io/cv-website/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bohdan Krasokha – angehender Fachinformatiker für Systemintegration">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://skv1ce.github.io/cv-website/ueber-mich.html">
+    <link rel="apple-touch-icon" href="img/touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta property="og:locale" content="de_DE">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M32 10c12 0 20 8 20 18s-8 16-16 16-12-6-12-11 4-8 8-8 5 3 5 5' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts are served from this site itself: no request to Google or any other third party (DSGVO) -->
+    <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Instant pages: when the pointer rests on a link to another page, the browser prepares it in the background -->
+    <script type="speculationrules">
+    {"prerender": [{"source": "document", "where": {"selector_matches": "a[href$='.html']"}, "eagerness": "moderate"}]}
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Bohdan Krasokha",
+        "jobTitle": "Angehender Fachinformatiker für Systemintegration",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hamburg", "addressCountry": "DE" },
+        "url": "https://skv1ce.github.io/cv-website/",
+        "image": "https://skv1ce.github.io/cv-website/img/portrait-720.webp",
+        "sameAs": ["https://www.linkedin.com/in/bohdan-krasokha", "https://github.com/skv1ce"],
+        "knowsLanguage": ["uk", "de", "en", "ru"]
+    }
+    </script>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('scripted');
+            try {
+                var saved = localStorage.getItem('site-lang');
+                if (saved === 'de' || saved === 'en') root.lang = saved;
+            } catch (e) {}
+            root.classList.add('js');
+        })();
+    </script>
+</head>
+<body id="top" data-page="about" data-title-de="Über mich – Bohdan Krasokha" data-title-en="About me – Bohdan Krasokha">
+
+    <a class="skip" href="#inhalt"><span lang="de">Zum Inhalt springen</span><span lang="en">Skip to content</span></a>
+
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <header class="site-header" id="site-header">
+        <div class="wrap topbar">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c13 0 22 9 22 20s-9 18-18 18-13-6-13-12 4-9 9-9 6 3 6 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+                Bohdan Krasokha
+            </a>
+            <div class="topbar-right">
+                <nav aria-label="Navigation">
+                    <a href="ueber-mich.html" aria-current="page"><span lang="de">Über mich</span><span lang="en">About</span></a>
+                    <a href="plan.html">Plan</a>
+                    <a href="kenntnisse.html"><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+                    <a href="projekte.html"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+                    <a href="terminal.html">Terminal</a>
+                    <a href="kontakt.html"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+                </nav>
+                <button class="still-btn" type="button" id="still-btn" data-still aria-pressed="false">
+                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                    <span class="sr"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span>
+                </button>
+                <div class="lang-switch" role="group" aria-label="Sprache / Language">
+                    <button type="button" data-set-lang="de" aria-pressed="true" aria-label="DE – Deutsch">DE</button>
+                    <button type="button" data-set-lang="en" aria-pressed="false" aria-label="EN – English">EN</button>
+                </div>
+                <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="sheet">
+                    <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+                    <span class="sr"><span lang="de">Menü</span><span lang="en">Menu</span></span>
+                </button>
+            </div>
+        </div>
+        <span class="progress" id="progress" aria-hidden="true"></span>
+    </header>
+
+    <!-- Phone menu: opens from the button in the header -->
+    <div class="sheet" id="sheet" hidden>
+        <nav class="sheet-nav" aria-label="Menü / Menu">
+            <a href="index.html"><small>00</small>Start</a>
+            <a href="ueber-mich.html" aria-current="page"><small>01</small><span lang="de">Über mich</span><span lang="en">About</span></a>
+            <a href="plan.html"><small>02</small>Plan</a>
+            <a href="kenntnisse.html"><small>03</small><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+            <a href="projekte.html"><small>04</small><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+            <a href="terminal.html"><small>05</small>Terminal</a>
+            <a href="kontakt.html"><small>06</small><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+        </nav>
+        <a class="sheet-cv cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+            <span lang="de">Lebenslauf als PDF</span><span lang="en">CV as PDF</span>
+        </a>
+        <button class="sheet-still" type="button" data-still aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span class="off"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span><span class="on"><span lang="de">Animationen fortsetzen</span><span lang="en">Resume animations</span></span>
+        </button>
+        <p class="sheet-foot">gast@bohdan:~$ <span lang="de">wohin soll's gehen?</span><span lang="en">where to?</span><span class="caret"></span></p>
+    </div>
+
+    <main id="inhalt" tabindex="-1">
+        <header class="wrap page-head">
+            <nav class="crumbs" aria-label="Brotkrumen / Breadcrumb"><a href="index.html">Start</a><span aria-hidden="true">/</span><span aria-current="page"><span lang="de">Über mich</span><span lang="en">About</span></span></nav>
+            <p class="page-no" aria-hidden="true">01 / 06</p>
+            <h1 class="page-title" id="page-title"><span lang="de">Über mich</span><span lang="en">About me</span></h1>
+            <p class="page-lead"><span lang="de">Vom Videoschnitt und dem Bau in Polen zur IT in Hamburg – und wie ich lerne.</span><span lang="en">From video editing and construction work in Poland to IT in Hamburg – and how I learn.</span></p>
+            <div class="page-meta">
+                <span class="read-time" data-read-time></span>
+                <button class="skim-btn" type="button" aria-pressed="false" aria-keyshortcuts="K">
+                    <span class="skim-dot" aria-hidden="true"></span><span lang="de">Nur das Wichtigste</span><span lang="en">Key points only</span><kbd>K</kbd>
+                </button>
+            </div>
+        </header>
+
+        <div class="wrap">
+                        <section class="section" id="story" data-shape="waves" aria-labelledby="page-title">
+                <div class="side reveal">
+                    <aside class="tldr" aria-label="Kurz gesagt / In short">
+                <p class="tldr-k"><span lang="de">Kurz gesagt</span><span lang="en">In short</span></p>
+                <ul>
+                    <li><span lang="de">Vom Videoschnitt über PCs zu Netzwerken und Servern</span><span lang="en">From video editing via PCs to networks and servers</span></li>
+                    <li><span lang="de">Arbeitserfahrung auf dem Bau in Polen</span><span lang="en">Work experience in construction in Poland</span></li>
+                    <li><span lang="de">Deutsch B1 (DTZ): Sprechen 100/100, Ziel B2</span><span lang="en">German B1 (DTZ): speaking 100/100, aiming for B2</span></li>
+                    <li><span lang="de">Lerne mit Online-Kursen und KI (Claude)</span><span lang="en">I learn with online courses and AI (Claude)</span></li>
+                </ul>
+            </aside>
+                    <figure class="fig" aria-hidden="true">
+                        <canvas data-fig="golden"></canvas>
+                        <figcaption><span lang="de">φ – der goldene Schnitt</span><span lang="en">φ – the golden ratio</span></figcaption>
+                    </figure>
+                </div>
+                <div class="section-body">
+                    <p class="lead reveal">
+                        <span lang="de"><mark class="k">Angefangen hat es mit Videos.</mark> Als Kind habe ich in After Effects und Alight Motion geschnitten und animiert – stundenlang, nur um zu verstehen, wie ein Effekt funktioniert.</span>
+                        <span lang="en"><mark class="k">It started with videos.</mark> As a kid I cut and animated in After Effects and Alight Motion – for hours, just to understand how an effect worked.</span>
+                    </p>
+                    <p class="reveal" style="--d:.08s">
+                        <span lang="de">Irgendwann wollte ich nicht mehr nur wissen, wie ein Programm funktioniert, sondern auch, was im Computer darunter passiert. Ich habe Rechner zusammengebaut, Windows neu aufgesetzt und mein Heimnetz eingerichtet. Heute zieht es mich zu dem Teil der IT, auf dem alles andere läuft: <mark class="k"><strong>Netzwerke, Server und Benutzerkonten.</strong></mark></span>
+                        <span lang="en">At some point I didn't just want to know how a program works, but also the computer underneath it. I built PCs, reinstalled Windows and set up my home network. Today I'm drawn to the part of IT everything else runs on: <mark class="k"><strong>networks, servers and user accounts.</strong></mark></span>
+                    </p>
+                    <p class="reveal" style="--d:.16s">
+                        <span lang="de">Bevor ich nach Hamburg kam, habe ich <mark class="k">in Polen auf dem Bau gearbeitet</mark> – Fassaden gedämmt, Gerüste aufgebaut, Beton gemischt. Dort habe ich gelernt, früh anzufangen und eine Arbeit sauber zu Ende zu bringen. Genau so gehe ich jetzt an die IT heran: <mark class="k">Schritt für Schritt</mark>.</span>
+                        <span lang="en">Before I came to Hamburg, <mark class="k">I worked in construction in Poland</mark> – insulating façades, putting up scaffolding, mixing concrete. That taught me to start early and finish a job properly. That's how I approach IT now: <mark class="k">step by step</mark>.</span>
+                    </p>
+                    <p class="reveal" style="--d:.24s">
+                        <span lang="de"><strong>Wie ich lerne:</strong> <mark class="k">mit Online-Kursen und mit KI</mark>. Claude ist mein Lernpartner – ich lasse mir Themen wie Subnetting erklären, plane damit meine Vorbereitung und habe diese Website zusammen mit der KI gebaut. Design und Inhalt kommen von mir, beim Code hilft mir die KI, und ich frage nach, bis ich verstehe, was passiert.</span>
+                        <span lang="en"><strong>How I learn:</strong> <mark class="k">with online courses and with AI</mark>. Claude is my learning partner – it explains topics like subnetting, helps me plan my preparation, and I built this website together with it. Design and content are mine, the AI helps with the code, and I keep asking until I understand what's going on.</span>
+                    </p>
+
+                    <div class="de-panel reveal" style="--d:.3s">
+                        <div class="dtz">
+                            <p class="dtz-head"><span>DTZ · B1</span><span lang="de">Prüfung 09/2026</span><span lang="en">exam 09/2026</span></p>
+                            <ul class="bars">
+                                <li style="--v:1"><span class="bl"><span lang="de">Sprechen</span><span lang="en">Speaking</span></span><span class="bt"><i></i></span><b>100/100</b></li>
+                                <li style="--v:.889"><span class="bl"><span lang="de">Hören &amp; Lesen</span><span lang="en">Listening &amp; reading</span></span><span class="bt"><i></i></span><b>40/45</b></li>
+                                <li style="--v:.9"><span class="bl"><span lang="de">Schreiben</span><span lang="en">Writing</span></span><span class="bt"><i></i></span><b>18/20</b></li>
+                            </ul>
+                            <p class="dtz-foot"><span lang="de">Als Nächstes: B2. Gelernt im Kurs, im Sprachclub – und …</span><span lang="en">Next: B2. Learned in class, in a language club – and …</span></p>
+                        </div>
+                        <figure class="mc">
+                            <img src="img/projects/minecraft-700.webp" srcset="img/projects/minecraft-700.webp 700w, img/projects/minecraft-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 22rem" width="700" height="394" loading="lazy" decoding="async" alt="Minecraft mit dem Mod „Learn or Die: Language Teacher“: 31 Wörter gelernt, 0 Tode">
+                            <figcaption><span lang="de">… in Minecraft: Der Mod „Learn or Die“ fragt Vokabeln ab. Falsche Antwort = ein Herz weniger.</span><span lang="en">… in Minecraft: the mod “Learn or Die” quizzes vocabulary. Wrong answer = one heart less.</span></figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <nav class="wrap pager" aria-label="Weiterlesen / Keep reading">
+            <a class="prev" href="index.html"><small><span lang="de">← Zurück</span><span lang="en">← Back</span></small><b>Start</b></a>
+            <a class="next" href="plan.html"><small><span lang="de">Weiter →</span><span lang="en">Next →</span></small><b><span lang="de">Mein Plan bis 2027</span><span lang="en">My plan to 2027</span></b></a>
+        </nav>
+        <section class="cta-strip" id="contacts" data-shape="ring" aria-labelledby="cta-title">
+            <div class="wrap cta-in">
+                <div>
+                    <h2 id="cta-title" class="cta-title"><span lang="de">Lassen Sie uns sprechen.</span><span lang="en">Let's talk.</span></h2>
+                    <p><span lang="de">Ausbildung, Praktikum oder Probetag? Am besten per E-Mail.</span><span lang="en">An apprenticeship, internship or trial day? Email works best.</span></p>
+                </div>
+                <div class="cta-actions">
+                    <a class="button shine fillable mail-link" href="kontakt.html" data-u="krasokhade" data-d="gmail.com"><span lang="de">E-Mail schreiben</span><span lang="en">Write an email</span></a>
+                    <a class="button button-ghost shine fillable" href="kontakt.html"><span lang="de">Alle Kontakte</span><span lang="en">All contacts</span></a>
+                    <a class="copy cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span lang="de">Lebenslauf (PDF)</span><span lang="en">CV (PDF)</span></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 Bohdan Krasokha, Hamburg</span>
+            <span><a href="https://github.com/skv1ce/cv-website" target="_blank" rel="noopener"><span lang="de">Quellcode auf GitHub</span><span lang="en">source on GitHub</span></a></span>
+        </div>
+    </footer>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

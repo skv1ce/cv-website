@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!--
+     .-""""-.
+   .'  .--.  '.      Hallo! Sie lesen den Quelltext?
+  /   /  _ \   \     Dann sind wir schon zu zweit.
+ |   |  (_) |   |
+  \   '.__.'   /     Bohdan Krasokha · angehender Fachinformatiker für Systemintegration
+   '.        .'      Kein Framework, keine Vorlage: HTML, CSS, JavaScript – Code zusammen mit KI (Claude).
+     '-....-'
+
+     Lebenslauf im Terminal:   curl https://skv1ce.github.io/cv-website/lebenslauf.txt
+     Im Browser:               F12 → Konsole → hire()
+-->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Security: only this site may load scripts, styles, fonts and images. No trackers, no third parties. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SaRnxOEmtsNYISrKZ9FdOe0IikAifCowSHYOMqHTZY8=' 'sha256-Yg48HoCuN/+39EMnzHFa3hWCXf36PI+HyaU2z8MN5Vw=' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Projekte – Bohdan Krasokha</title>
+    <meta name="description" content="Projekte von Bohdan Krasokha: Laptop-Wartung, Wallpaper-Serie und eine eigene Lern-App.">
+    <meta name="author" content="Bohdan Krasokha">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Projekte – Bohdan Krasokha">
+    <meta property="og:description" content="Dinge, die ich wirklich gemacht habe – nicht nur gelernt.">
+    <meta property="og:url" content="https://skv1ce.github.io/cv-website/projekte.html">
+    <meta property="og:image" content="https://skv1ce.github.io/cv-website/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bohdan Krasokha – angehender Fachinformatiker für Systemintegration">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://skv1ce.github.io/cv-website/projekte.html">
+    <link rel="apple-touch-icon" href="img/touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta property="og:locale" content="de_DE">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M32 10c12 0 20 8 20 18s-8 16-16 16-12-6-12-11 4-8 8-8 5 3 5 5' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts are served from this site itself: no request to Google or any other third party (DSGVO) -->
+    <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Instant pages: when the pointer rests on a link to another page, the browser prepares it in the background -->
+    <script type="speculationrules">
+    {"prerender": [{"source": "document", "where": {"selector_matches": "a[href$='.html']"}, "eagerness": "moderate"}]}
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Bohdan Krasokha",
+        "jobTitle": "Angehender Fachinformatiker für Systemintegration",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hamburg", "addressCountry": "DE" },
+        "url": "https://skv1ce.github.io/cv-website/",
+        "image": "https://skv1ce.github.io/cv-website/img/portrait-720.webp",
+        "sameAs": ["https://www.linkedin.com/in/bohdan-krasokha", "https://github.com/skv1ce"],
+        "knowsLanguage": ["uk", "de", "en", "ru"]
+    }
+    </script>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('scripted');
+            try {
+                var saved = localStorage.getItem('site-lang');
+                if (saved === 'de' || saved === 'en') root.lang = saved;
+            } catch (e) {}
+            root.classList.add('js');
+        })();
+    </script>
+</head>
+<body id="top" data-page="projects" data-title-de="Projekte – Bohdan Krasokha" data-title-en="Projects – Bohdan Krasokha">
+
+    <a class="skip" href="#inhalt"><span lang="de">Zum Inhalt springen</span><span lang="en">Skip to content</span></a>
+
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <header class="site-header" id="site-header">
+        <div class="wrap topbar">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c13 0 22 9 22 20s-9 18-18 18-13-6-13-12 4-9 9-9 6 3 6 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+                Bohdan Krasokha
+            </a>
+            <div class="topbar-right">
+                <nav aria-label="Navigation">
+                    <a href="ueber-mich.html"><span lang="de">Über mich</span><span lang="en">About</span></a>
+                    <a href="plan.html">Plan</a>
+                    <a href="kenntnisse.html"><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+                    <a href="projekte.html" aria-current="page"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+                    <a href="terminal.html">Terminal</a>
+                    <a href="kontakt.html"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+                </nav>
+                <button class="still-btn" type="button" id="still-btn" data-still aria-pressed="false">
+                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                    <span class="sr"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span>
+                </button>
+                <div class="lang-switch" role="group" aria-label="Sprache / Language">
+                    <button type="button" data-set-lang="de" aria-pressed="true" aria-label="DE – Deutsch">DE</button>
+                    <button type="button" data-set-lang="en" aria-pressed="false" aria-label="EN – English">EN</button>
+                </div>
+                <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="sheet">
+                    <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+                    <span class="sr"><span lang="de">Menü</span><span lang="en">Menu</span></span>
+                </button>
+            </div>
+        </div>
+        <span class="progress" id="progress" aria-hidden="true"></span>
+    </header>
+
+    <!-- Phone menu: opens from the button in the header -->
+    <div class="sheet" id="sheet" hidden>
+        <nav class="sheet-nav" aria-label="Menü / Menu">
+            <a href="index.html"><small>00</small>Start</a>
+            <a href="ueber-mich.html"><small>01</small><span lang="de">Über mich</span><span lang="en">About</span></a>
+            <a href="plan.html"><small>02</small>Plan</a>
+            <a href="kenntnisse.html"><small>03</small><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+            <a href="projekte.html" aria-current="page"><small>04</small><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+            <a href="terminal.html"><small>05</small>Terminal</a>
+            <a href="kontakt.html"><small>06</small><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+        </nav>
+        <a class="sheet-cv cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+            <span lang="de">Lebenslauf als PDF</span><span lang="en">CV as PDF</span>
+        </a>
+        <button class="sheet-still" type="button" data-still aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span class="off"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span><span class="on"><span lang="de">Animationen fortsetzen</span><span lang="en">Resume animations</span></span>
+        </button>
+        <p class="sheet-foot">gast@bohdan:~$ <span lang="de">wohin soll's gehen?</span><span lang="en">where to?</span><span class="caret"></span></p>
+    </div>
+
+    <main id="inhalt" tabindex="-1">
+        <header class="wrap page-head">
+            <nav class="crumbs" aria-label="Brotkrumen / Breadcrumb"><a href="index.html">Start</a><span aria-hidden="true">/</span><span aria-current="page"><span lang="de">Projekte</span><span lang="en">Projects</span></span></nav>
+            <p class="page-no" aria-hidden="true">04 / 06</p>
+            <h1 class="page-title" id="page-title"><span lang="de">Projekte</span><span lang="en">Projects</span></h1>
+            <p class="page-lead"><span lang="de">Dinge, die ich wirklich gemacht habe – nicht nur gelernt.</span><span lang="en">Things I have actually done – not just studied.</span></p>
+            <div class="page-meta">
+                <span class="read-time" data-read-time></span>
+                
+            </div>
+        </header>
+
+        <div class="wrap">
+            <section class="section-plain" id="projects" data-shape="circuit" aria-labelledby="page-title">
+                <div class="pj-grid">
+                <a class="pj-card shine pj-big" href="projekt-laptop.html">
+                    <span class="pj-vis" style="view-transition-name:pj-laptop-vis"><img src="img/projects/repair-after-800.webp" srcset="img/projects/repair-after-800.webp 800w, img/projects/repair-after-1400.webp 1400w" sizes="(max-width: 860px) 92vw, 40rem" width="800" height="600" loading="lazy" decoding="async" alt=""></span>
+                    <span class="pj-body">
+                        <span class="kicker"><span lang="de">Hardware · Wartung · Diagnose</span><span lang="en">Hardware · maintenance · diagnostics</span></span>
+                        <span class="pj-title" style="view-transition-name:pj-laptop-title"><span lang="de">Laptop-Wartung: MSI GE75 Raider</span><span lang="en">Laptop service: MSI GE75 Raider</span></span>
+                        <span class="pj-text"><span lang="de">Ein sechs Jahre alter Gaming-Laptop: selbst geöffnet, gereinigt, neue Paste und Putty – mit Vorher-Nachher-Vergleich.</span><span lang="en">A six-year-old gaming laptop: opened, cleaned, new paste and putty – with a before-and-after comparison.</span></span>
+                        <ul class="tags" aria-hidden="true"><li>Hardware</li><li>powercfg</li><li>BIOS</li></ul>
+                        <span class="go"><span lang="de">Projekt ansehen →</span><span lang="en">View project →</span></span>
+                    </span>
+                </a>
+                <a class="pj-card shine" href="projekt-wallpaper.html">
+                    <span class="pj-vis" style="view-transition-name:pj-wallpaper-vis"><img src="img/projects/wallpaper-800.webp" width="800" height="450" loading="lazy" decoding="async" alt=""></span>
+                    <span class="pj-body">
+                        <span class="kicker"><span lang="de">Design · Python</span><span lang="en">Design · Python</span></span>
+                        <span class="pj-title" style="view-transition-name:pj-wallpaper-title"><span lang="de">Wallpaper-Serie „Mein Stil“</span><span lang="en">Wallpaper series “My style”</span></span>
+                        <span class="pj-text"><span lang="de">Hintergründe in meinem Stil: Schwarz, Weiß, Grau und eine Spirale nach dem goldenen Schnitt – gerendert mit Python.</span><span lang="en">Backgrounds in my style: black, white, grey and a golden-ratio spiral – rendered with Python.</span></span>
+                        <ul class="tags" aria-hidden="true"><li>Python</li><li>NumPy</li><li>4K</li></ul>
+                        <span class="go"><span lang="de">Projekt ansehen →</span><span lang="en">View project →</span></span>
+                    </span>
+                </a>
+                <a class="pj-card shine" href="projekt-bankai.html">
+                    <span class="pj-vis" style="view-transition-name:pj-bankai-vis"><div class="pj-bk"><div class="bk" aria-hidden="true">
+                                    <div class="bk-bar"><span class="bk-brand">Projekt Bankai</span><span class="bk-sync"><i></i>sync</span></div>
+                                    <div class="bk-modes"><span>Minimum</span><span>Leicht</span><span class="on">Shikai</span><span>Bankai</span></div>
+                                    <div class="bk-main">
+                                        <svg class="bk-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="bk-arc" cx="50" cy="50" r="42" pathLength="100"/><text x="50" y="49">25:00</text><text class="bk-sub" x="50" y="63">Fokus</text></svg>
+                                        <ul class="bk-list">
+                                            <li class="done">IT-Kurs: ein Modul</li>
+                                            <li class="done">Praxis in der VM</li>
+                                            <li>Bewerbung nachfassen</li>
+                                            <li>Thema laut auf Deutsch</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bk-week"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i></div>
+                                </div></div></span>
+                    <span class="pj-body">
+                        <span class="kicker"><span lang="de">Web-App · Planung</span><span lang="en">Web app · planning</span></span>
+                        <span class="pj-title" style="view-transition-name:pj-bankai-title">Projekt Bankai</span>
+                        <span class="pj-text"><span lang="de">Meine eigene Lern-App: Wochenplan, Bewerbungs-Tracker, Vokabel- und Interview-Trainer.</span><span lang="en">My own learning app: weekly plan, application tracker, vocabulary and interview trainer.</span></span>
+                        <ul class="tags" aria-hidden="true"><li>HTML · CSS · JS</li><li>Sync</li></ul>
+                        <span class="go"><span lang="de">Projekt ansehen →</span><span lang="en">View project →</span></span>
+                    </span>
+                </a>
+                </div>
+                                <span class="f hide-sm" style="right:2%;bottom:1%;--dur:18s" aria-hidden="true"><span>P = U · I</span></span>
+            </section>
+        </div>
+        <nav class="wrap pager" aria-label="Weiterlesen / Keep reading">
+            <a class="prev" href="kenntnisse.html"><small><span lang="de">← Zurück</span><span lang="en">← Back</span></small><b><span lang="de">Kenntnisse</span><span lang="en">Skills</span></b></a>
+            <a class="next" href="projekt-laptop.html"><small><span lang="de">Weiter →</span><span lang="en">Next →</span></small><b><span lang="de">Laptop-Wartung</span><span lang="en">Laptop service</span></b></a>
+        </nav>
+        <section class="cta-strip" id="contacts" data-shape="ring" aria-labelledby="cta-title">
+            <div class="wrap cta-in">
+                <div>
+                    <h2 id="cta-title" class="cta-title"><span lang="de">Lassen Sie uns sprechen.</span><span lang="en">Let's talk.</span></h2>
+                    <p><span lang="de">Ausbildung, Praktikum oder Probetag? Am besten per E-Mail.</span><span lang="en">An apprenticeship, internship or trial day? Email works best.</span></p>
+                </div>
+                <div class="cta-actions">
+                    <a class="button shine fillable mail-link" href="kontakt.html" data-u="krasokhade" data-d="gmail.com"><span lang="de">E-Mail schreiben</span><span lang="en">Write an email</span></a>
+                    <a class="button button-ghost shine fillable" href="kontakt.html"><span lang="de">Alle Kontakte</span><span lang="en">All contacts</span></a>
+                    <a class="copy cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span lang="de">Lebenslauf (PDF)</span><span lang="en">CV (PDF)</span></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 Bohdan Krasokha, Hamburg</span>
+            <span><a href="https://github.com/skv1ce/cv-website" target="_blank" rel="noopener"><span lang="de">Quellcode auf GitHub</span><span lang="en">source on GitHub</span></a></span>
+        </div>
+    </footer>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

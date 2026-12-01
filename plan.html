@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<!--
+     .-""""-.
+   .'  .--.  '.      Hallo! Sie lesen den Quelltext?
+  /   /  _ \   \     Dann sind wir schon zu zweit.
+ |   |  (_) |   |
+  \   '.__.'   /     Bohdan Krasokha · angehender Fachinformatiker für Systemintegration
+   '.        .'      Kein Framework, keine Vorlage: HTML, CSS, JavaScript – Code zusammen mit KI (Claude).
+     '-....-'
+
+     Lebenslauf im Terminal:   curl https://skv1ce.github.io/cv-website/lebenslauf.txt
+     Im Browser:               F12 → Konsole → hire()
+-->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Security: only this site may load scripts, styles, fonts and images. No trackers, no third parties. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SaRnxOEmtsNYISrKZ9FdOe0IikAifCowSHYOMqHTZY8=' 'sha256-Yg48HoCuN/+39EMnzHFa3hWCXf36PI+HyaU2z8MN5Vw=' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Mein Plan bis 2027 – Bohdan Krasokha</title>
+    <meta name="description" content="Bohdans Weg zur Ausbildung als Fachinformatiker für Systemintegration in Hamburg, August 2027.">
+    <meta name="author" content="Bohdan Krasokha">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Mein Plan bis 2027 – Bohdan Krasokha">
+    <meta property="og:description" content="Mehrere Stränge, ein Ziel: Ausbildung in Hamburg, August 2027.">
+    <meta property="og:url" content="https://skv1ce.github.io/cv-website/plan.html">
+    <meta property="og:image" content="https://skv1ce.github.io/cv-website/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bohdan Krasokha – angehender Fachinformatiker für Systemintegration">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://skv1ce.github.io/cv-website/plan.html">
+    <link rel="apple-touch-icon" href="img/touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta property="og:locale" content="de_DE">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M32 10c12 0 20 8 20 18s-8 16-16 16-12-6-12-11 4-8 8-8 5 3 5 5' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts are served from this site itself: no request to Google or any other third party (DSGVO) -->
+    <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Instant pages: when the pointer rests on a link to another page, the browser prepares it in the background -->
+    <script type="speculationrules">
+    {"prerender": [{"source": "document", "where": {"selector_matches": "a[href$='.html']"}, "eagerness": "moderate"}]}
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Bohdan Krasokha",
+        "jobTitle": "Angehender Fachinformatiker für Systemintegration",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hamburg", "addressCountry": "DE" },
+        "url": "https://skv1ce.github.io/cv-website/",
+        "image": "https://skv1ce.github.io/cv-website/img/portrait-720.webp",
+        "sameAs": ["https://www.linkedin.com/in/bohdan-krasokha", "https://github.com/skv1ce"],
+        "knowsLanguage": ["uk", "de", "en", "ru"]
+    }
+    </script>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('scripted');
+            try {
+                var saved = localStorage.getItem('site-lang');
+                if (saved === 'de' || saved === 'en') root.lang = saved;
+            } catch (e) {}
+            root.classList.add('js');
+        })();
+    </script>
+</head>
+<body id="top" data-page="plan" data-title-de="Mein Plan bis 2027 – Bohdan Krasokha" data-title-en="My plan to 2027 – Bohdan Krasokha">
+
+    <a class="skip" href="#inhalt"><span lang="de">Zum Inhalt springen</span><span lang="en">Skip to content</span></a>
+
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <header class="site-header" id="site-header">
+        <div class="wrap topbar">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c13 0 22 9 22 20s-9 18-18 18-13-6-13-12 4-9 9-9 6 3 6 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+                Bohdan Krasokha
+            </a>
+            <div class="topbar-right">
+                <nav aria-label="Navigation">
+                    <a href="ueber-mich.html"><span lang="de">Über mich</span><span lang="en">About</span></a>
+                    <a href="plan.html" aria-current="page">Plan</a>
+                    <a href="kenntnisse.html"><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+                    <a href="projekte.html"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+                    <a href="terminal.html">Terminal</a>
+                    <a href="kontakt.html"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+                </nav>
+                <button class="still-btn" type="button" id="still-btn" data-still aria-pressed="false">
+                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                    <span class="sr"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span>
+                </button>
+                <div class="lang-switch" role="group" aria-label="Sprache / Language">
+                    <button type="button" data-set-lang="de" aria-pressed="true" aria-label="DE – Deutsch">DE</button>
+                    <button type="button" data-set-lang="en" aria-pressed="false" aria-label="EN – English">EN</button>
+                </div>
+                <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="sheet">
+                    <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+                    <span class="sr"><span lang="de">Menü</span><span lang="en">Menu</span></span>
+                </button>
+            </div>
+        </div>
+        <span class="progress" id="progress" aria-hidden="true"></span>
+    </header>
+
+    <!-- Phone menu: opens from the button in the header -->
+    <div class="sheet" id="sheet" hidden>
+        <nav class="sheet-nav" aria-label="Menü / Menu">
+            <a href="index.html"><small>00</small>Start</a>
+            <a href="ueber-mich.html"><small>01</small><span lang="de">Über mich</span><span lang="en">About</span></a>
+            <a href="plan.html" aria-current="page"><small>02</small>Plan</a>
+            <a href="kenntnisse.html"><small>03</small><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+            <a href="projekte.html"><small>04</small><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+            <a href="terminal.html"><small>05</small>Terminal</a>
+            <a href="kontakt.html"><small>06</small><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+        </nav>
+        <a class="sheet-cv cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+            <span lang="de">Lebenslauf als PDF</span><span lang="en">CV as PDF</span>
+        </a>
+        <button class="sheet-still" type="button" data-still aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span class="off"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span><span class="on"><span lang="de">Animationen fortsetzen</span><span lang="en">Resume animations</span></span>
+        </button>
+        <p class="sheet-foot">gast@bohdan:~$ <span lang="de">wohin soll's gehen?</span><span lang="en">where to?</span><span class="caret"></span></p>
+    </div>
+
+    <main id="inhalt" tabindex="-1">
+        <header class="wrap page-head">
+            <nav class="crumbs" aria-label="Brotkrumen / Breadcrumb"><a href="index.html">Start</a><span aria-hidden="true">/</span><span aria-current="page">Plan</span></nav>
+            <p class="page-no" aria-hidden="true">02 / 06</p>
+            <h1 class="page-title" id="page-title"><span lang="de">Mein Plan bis 2027</span><span lang="en">My plan to 2027</span></h1>
+            <p class="page-lead"><span lang="de">Kein gerader Weg, sondern mehrere Stränge gleichzeitig – die alle beim selben Ziel ankommen.</span><span lang="en">Not one straight line, but several strands at once – all arriving at the same goal.</span></p>
+            <div class="page-meta">
+                <span class="read-time" data-read-time></span>
+                
+            </div>
+        </header>
+
+        <div class="wrap">
+                        <section class="section section-wide" id="plan" data-shape="sphere" aria-labelledby="page-title">
+                <div class="section-head reveal">
+                    <aside class="tldr" aria-label="Kurz gesagt / In short">
+                <p class="tldr-k"><span lang="de">Kurz gesagt</span><span lang="en">In short</span></p>
+                <ul>
+                    <li><span lang="de">Ziel: Ausbildung zum Fachinformatiker für Systemintegration, Hamburg, August 2027</span><span lang="en">Goal: apprenticeship as an IT specialist for system integration, Hamburg, August 2027</span></li>
+                    <li><span lang="de">Läuft gerade: Berufsorientierung (MOVE) und Google IT Support</span><span lang="en">In progress: career orientation (MOVE) and Google IT Support</span></li>
+                    <li><span lang="de">Als Nächstes: Nebenjob, parallel B2, Homelab, Python, Cisco</span><span lang="en">Next: part-time job, plus B2, homelab, Python, Cisco</span></li>
+                    <li><span lang="de">Danach: Praktikum – offen für Angebote</span><span lang="en">Then: an internship – open to offers</span></li>
+                </ul>
+            </aside>
+                    <div>
+                        <p class="plan-hint"><span lang="de">Zeigen oder tippen Sie auf einen Schritt – sein Weg zum Ziel leuchtet auf.</span><span lang="en">Point at or tap a step – its path to the goal lights up.</span></p>
+                        <ul class="legend">
+                            <li><span class="dot dot-done"></span><span lang="de">Geschafft</span><span lang="en">Done</span></li>
+                            <li><span class="dot dot-now"></span><span lang="de">Läuft gerade</span><span lang="en">In progress</span></li>
+                            <li><span class="dot dot-next"></span><span lang="de">Als Nächstes</span><span lang="en">Next</span></li>
+                            <li><span class="dot dot-planned"></span><span lang="de">Geplant</span><span lang="en">Planned</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tree" id="tree">
+                    <svg class="tree-lines" id="tree-lines" aria-hidden="true"></svg>
+
+                    <div class="stage">
+                        <div class="node done" id="n-b1" data-to="n-orient n-google" tabindex="0">
+                            <span class="state"><span class="dot dot-done"></span><span lang="de">Geschafft</span><span lang="en">Done</span></span>
+                            <h2><span lang="de">Deutsch B1 (DTZ)</span><span lang="en">German B1 (DTZ)</span></h2>
+                            <p><span lang="de">Bestanden 09/2026 · Sprechen 100/100</span><span lang="en">Passed 09/2026 · speaking 100/100</span></p>
+                        </div>
+                    </div>
+
+                    <div class="stage">
+                        <div class="node now" id="n-orient" data-to="n-job" tabindex="0">
+                            <span class="state"><span class="dot dot-now"></span><span lang="de">Läuft gerade</span><span lang="en">In progress</span></span>
+                            <h2><span lang="de">Berufsorientierung (MOVE)</span><span lang="en">Career orientation (MOVE)</span></h2>
+                            <p><span lang="de">Coaching und Bewerbungen, Hamburg</span><span lang="en">Coaching and applications, Hamburg</span></p>
+                        </div>
+                        <div class="node now" id="n-google" data-to="n-job" tabindex="0">
+                            <span class="state"><span class="dot dot-now"></span><span lang="de">Läuft gerade</span><span lang="en">In progress</span></span>
+                            <h2>Google IT Support</h2>
+                            <p><span lang="de">Coursera: Hardware, Betriebssysteme, Netzwerke, Sicherheit</span><span lang="en">Coursera: hardware, operating systems, networking, security</span></p>
+                        </div>
+                    </div>
+
+                    <div class="stage">
+                        <div class="node" id="n-job" data-to="n-b2 n-cisco n-homelab n-python" tabindex="0">
+                            <span class="state"><span class="dot dot-next"></span><span lang="de">Als Nächstes</span><span lang="en">Next</span></span>
+                            <h2><span lang="de">Nebenjob</span><span lang="en">Part-time job</span></h2>
+                            <p><span lang="de">Arbeiten – und nach der Arbeit weiterlernen</span><span lang="en">Work – and keep learning after hours</span></p>
+                        </div>
+                    </div>
+
+                    <div class="stage">
+                        <div class="node" id="n-b2" data-to="n-intern" tabindex="0">
+                            <span class="state"><span class="dot dot-next"></span><span lang="de">Parallel</span><span lang="en">In parallel</span></span>
+                            <h2><span lang="de">Deutsch B2</span><span lang="en">German B2</span></h2>
+                            <p><span lang="de">Kurs nach der Arbeit</span><span lang="en">Evening course</span></p>
+                        </div>
+                        <div class="node" id="n-homelab" data-to="n-intern" tabindex="0">
+                            <span class="state"><span class="dot dot-next"></span><span lang="de">Als Nächstes</span><span lang="en">Next</span></span>
+                            <h2>Homelab</h2>
+                            <p><span lang="de">Ubuntu Server, Windows Server, AD in VirtualBox</span><span lang="en">Ubuntu Server, Windows Server, AD in VirtualBox</span></p>
+                        </div>
+                        <div class="node" id="n-python" data-to="n-intern" tabindex="0">
+                            <span class="state"><span class="dot dot-next"></span><span lang="de">Parallel</span><span lang="en">In parallel</span></span>
+                            <h2>Python – CS50P</h2>
+                            <p><span lang="de">Harvard, online</span><span lang="en">Harvard, online</span></p>
+                        </div>
+                        <div class="node" id="n-cisco" data-to="n-intern" tabindex="0">
+                            <span class="state"><span class="dot dot-next"></span><span lang="de">Parallel</span><span lang="en">In parallel</span></span>
+                            <h2>Cisco Networking Basics</h2>
+                            <p><span lang="de">IP, DNS, DHCP, Subnetting</span><span lang="en">IP, DNS, DHCP, subnetting</span></p>
+                        </div>
+                    </div>
+
+                    <div class="stage">
+                        <div class="node planned" id="n-intern" data-to="n-goal" tabindex="0">
+                            <span class="state"><span class="dot dot-planned"></span><span lang="de">Geplant</span><span lang="en">Planned</span></span>
+                            <h2><span lang="de">Praktikum</span><span lang="en">Internship</span></h2>
+                            <p><span lang="de">IT-Alltag erleben – ich bin offen für Angebote</span><span lang="en">See real IT work – open to offers</span></p>
+                        </div>
+                    </div>
+
+                    <div class="stage">
+                        <div class="node goal" id="n-goal" tabindex="0">
+                            <span class="state"><span lang="de">Das Ziel</span><span lang="en">The goal</span></span>
+                            <h2><span lang="de">Ausbildung Fachinformatiker für Systemintegration</span><span lang="en">Apprenticeship: IT specialist for system integration</span></h2>
+                            <p><span lang="de">Hamburg, August 2027</span><span lang="en">Hamburg, August 2027</span></p>
+                        </div>
+                    </div>
+                </div>
+                <span class="f hide-sm" style="right:3%;top:46%;--dur:16s" aria-hidden="true"><span>2<sup>n</sup> − 2</span></span>
+                <span class="f mono hide-sm" style="right:21%;top:37%;--dur:20s;--del:-8s" aria-hidden="true"><span>255.255.255.0 = /24</span></span>
+            </section>
+        </div>
+        <nav class="wrap pager" aria-label="Weiterlesen / Keep reading">
+            <a class="prev" href="ueber-mich.html"><small><span lang="de">← Zurück</span><span lang="en">← Back</span></small><b><span lang="de">Über mich</span><span lang="en">About me</span></b></a>
+            <a class="next" href="kenntnisse.html"><small><span lang="de">Weiter →</span><span lang="en">Next →</span></small><b><span lang="de">Kenntnisse</span><span lang="en">Skills</span></b></a>
+        </nav>
+        <section class="cta-strip" id="contacts" data-shape="ring" aria-labelledby="cta-title">
+            <div class="wrap cta-in">
+                <div>
+                    <h2 id="cta-title" class="cta-title"><span lang="de">Lassen Sie uns sprechen.</span><span lang="en">Let's talk.</span></h2>
+                    <p><span lang="de">Ausbildung, Praktikum oder Probetag? Am besten per E-Mail.</span><span lang="en">An apprenticeship, internship or trial day? Email works best.</span></p>
+                </div>
+                <div class="cta-actions">
+                    <a class="button shine fillable mail-link" href="kontakt.html" data-u="krasokhade" data-d="gmail.com"><span lang="de">E-Mail schreiben</span><span lang="en">Write an email</span></a>
+                    <a class="button button-ghost shine fillable" href="kontakt.html"><span lang="de">Alle Kontakte</span><span lang="en">All contacts</span></a>
+                    <a class="copy cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span lang="de">Lebenslauf (PDF)</span><span lang="en">CV (PDF)</span></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 Bohdan Krasokha, Hamburg</span>
+            <span><a href="https://github.com/skv1ce/cv-website" target="_blank" rel="noopener"><span lang="de">Quellcode auf GitHub</span><span lang="en">source on GitHub</span></a></span>
+        </div>
+    </footer>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

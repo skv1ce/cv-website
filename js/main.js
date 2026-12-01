@@ -1,5 +1,10 @@
 /* Bohdan Krasokha – CV website. Plain JavaScript, no libraries. */
 
+/* One switch stops every animation on the site (WCAG 2.2.2 Pause, Stop, Hide) and is remembered between pages */
+window.__still = false;
+try { window.__still = localStorage.getItem('site-still') === '1'; } catch (e) {}
+if (window.__still) document.documentElement.classList.add('still');
+
 /* ==========================================================
    Language switch
    ========================================================== */
@@ -12,7 +17,7 @@
         var switching = false;
         function show(lang) {
             document.documentElement.lang = lang;
-            document.title = titles[lang];
+            document.title = document.body.getAttribute('data-title-' + lang) || titles[lang];
             buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setLang === lang ? 'true' : 'false'); });
             document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
             window.dispatchEvent(new Event('resize'));
@@ -225,6 +230,7 @@
             try { document.execCommand('copy'); } catch (e) {}
             t.remove(); done();
         }
+        if (!btn) return;
         btn.addEventListener('click', function () {
             try { navigator.clipboard.writeText(mail).then(done, fallback); } catch (e) { fallback(); }
         });
@@ -410,6 +416,7 @@
    ========================================================== */
     (function () {
         var core = document.getElementById('core');
+        if (!core) return;
         var pace = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? .55 : 1;
         var chips = Array.prototype.slice.call(core.querySelectorAll('.chip'));
         var backs = core.querySelectorAll('.orbits.back ellipse');
@@ -428,7 +435,7 @@
         function measure() { data.forEach(function (d) { d.w = d.el.offsetWidth; d.h = d.el.offsetHeight; }); }
 
         function frame(now) {
-            if (visible && !document.hidden) {
+            if (visible && !document.hidden && !window.__still) {
                 var t = (now - t0) / 1000 * pace;
                 orbits.forEach(function (o, j) {
                     var deg = o.base + Math.sin(t * o.wf + j) * o.wob;
@@ -475,6 +482,7 @@
     (function () {
         var tree = document.getElementById('tree');
         var svg = document.getElementById('tree-lines');
+        if (!tree || !svg) return;
         var nodes = Array.prototype.slice.call(tree.querySelectorAll('.node'));
         var byId = {}, stageOf = {};
         Array.prototype.forEach.call(tree.querySelectorAll('.stage'), function (st, i) {
@@ -578,6 +586,7 @@
         var form = document.getElementById('term-form');
         var input = document.getElementById('term-in');
         var wrap = document.getElementById('term-wrap');
+        if (!out || !form || !input) return;
         var history = [], pos = 0, busy = false, started = false;
 
         function L() { return document.documentElement.lang === 'en' ? 'en' : 'de'; }
@@ -874,14 +883,13 @@
                 }
             },
             cd: function (arg) {
-                var map = { projekte: 'projects', projects: 'projects', plan: 'plan', kontakt: 'contacts', contact: 'contacts', skills: 'skills', kenntnisse: 'skills', story: 'story', about: 'story', '~': 'top', '..': 'top', '/': 'top' };
+                var map = { projekte: 'projects', projects: 'projects', plan: 'plan', kontakt: 'contacts', contact: 'contacts', skills: 'skills', kenntnisse: 'skills', story: 'story', about: 'story', 'ueber-mich': 'story', 'über-mich': 'story', '~': 'top', '..': 'top', '/': 'top' };
                 var k = (arg || '').trim().toLowerCase().replace(/\/$/, ''), id = map[k];
                 if (!id) { line('cd: ' + (k || '?') + T(': kein Bereich. Möglich: projekte, plan, skills, kontakt, ~', ': no such section. Try: projects, plan, skills, contact, ~'), 'dim'); return; }
                 line(T('→ unterwegs nach ', '→ heading to ') + (id === 'top' ? '~' : k) + ' …', 'dim');
-                setTimeout(function () {
-                    var a = document.createElement('a'); a.href = '#' + id; a.style.display = 'none';
-                    document.body.appendChild(a); a.click(); a.remove();     // uses the smooth glide
-                }, 350);
+                var pages = { projects: 'projekte.html', plan: 'plan.html', contacts: 'kontakt.html', skills: 'kenntnisse.html', story: 'ueber-mich.html', top: 'index.html' };
+                if (pages[id] && location.pathname.slice(-pages[id].length) === pages[id]) { line(T('Sie sind schon hier.', "You're already here."), 'dim'); return; }
+                setTimeout(function () { location.href = pages[id]; }, 350);   // every area is its own page now
             },
             sha256sum: function (arg) {
                 var f = (arg || 'lebenslauf.pdf').trim().toLowerCase();
@@ -1244,7 +1252,7 @@
                 var dt = Math.min(.05, (now - last) / 1000); last = now;
                 figs.forEach(function (f) {
                     f.boost += (f.target - f.boost) * .06;
-                    f.local += dt * pace * (1 + f.boost * 2.5);                 // spins faster under the pointer
+                    f.local += dt * pace * (1 + f.boost * 2.5) * (window.__still ? 0 : 1);                 // spins faster under the pointer
                     if (f.vis && !document.hidden) draw[f.type](f, f.local);
                 });
                 requestAnimationFrame(loop);
@@ -1284,6 +1292,7 @@
             { kind: 'grid',   anchor: q('#terminal') },
             { kind: 'atom',   anchor: q('#contacts') }
         ];
+        defs = defs.filter(function (d) { return d.anchor; });     // each page has only some of the figures
         var systems = [];
 
         function countFor(d) {
@@ -1508,7 +1517,7 @@
 
         function loop(now) {
             if (document.hidden) return;
-            var dt = Math.min(.05, (now - lastT) / 1000) * pace;
+            var dt = Math.min(.05, (now - lastT) / 1000) * pace * (window.__still ? 0 : 1);
             lastT = now; tSim += dt;
             ctx.clearRect(0, 0, W, H);
             nova *= .985; if (nova < .01) nova = 0;
@@ -1584,6 +1593,7 @@
         window.hire = function () {
             var c = document.getElementById('contacts');
             if (c) { var a = document.createElement('a'); a.href = '#contacts'; document.body.appendChild(a); a.click(); a.remove(); }
+            else location.href = 'kontakt.html';
             return de() ? '✓ Gute Entscheidung. Kontakt ist schon offen – ich freue mich auf Ihre Nachricht!' : '✓ Good call. Contact is open – looking forward to your message!';
         };
 
@@ -1607,8 +1617,9 @@
             if (e.key === '/') {
                 e.preventDefault();
                 var input = document.getElementById('term-in'), t = document.getElementById('terminal');
+                if (!input) { location.href = 'terminal.html#t'; return; }
                 if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 450);
+                setTimeout(function () { input.focus({ preventScroll: true }); }, 450);
             } else if (e.key === '?') {
                 say(de() ? '<b>Tastenkürzel</b><br><kbd>/</kbd> Terminal · <kbd>?</kbd> diese Hilfe · <kbd>Esc</kbd> Menü zu<br><span>Und es gibt einen Klassiker aus den 80ern …</span>'
                          : '<b>Shortcuts</b><br><kbd>/</kbd> terminal · <kbd>?</kbd> this help · <kbd>Esc</kbd> close menu<br><span>And there is a classic from the 80s …</span>', 5000);
@@ -1648,7 +1659,7 @@
                 if (p < 1) requestAnimationFrame(step); else el.removeAttribute('aria-label');
             })(start);
         }
-        document.querySelectorAll('.section h2, .contact h2').forEach(function (h) {
+        document.querySelectorAll('.glance-head h2, .pages-head h2, .contact h1').forEach(function (h) {
             var host = h.closest('.reveal') || h;
             host.addEventListener('revealed', function () { setTimeout(function () { scramble(h); }, 120); });
         });
@@ -1676,4 +1687,68 @@
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
             window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
         }
+    })();
+
+
+/* ==========================================================
+   Multi-page extras: pages seen, reading time, key points, pause
+   ========================================================== */
+    (function () {
+        var root = document.documentElement, body = document.body, page = body.dataset.page || 'home';
+        function de() { return root.lang !== 'en'; }
+
+        // Pages already viewed: the overview shows a tick and a small meter
+        var seen = {};
+        try { seen = JSON.parse(localStorage.getItem('site-seen') || '{}') || {}; } catch (e) {}
+        if (page !== 'home') { seen[page] = 1; try { localStorage.setItem('site-seen', JSON.stringify(seen)); } catch (e) {} }
+        var cards = document.querySelectorAll('[data-visit]'), n = 0;
+        cards.forEach(function (c) { if (seen[c.dataset.visit]) { c.classList.add('seen'); n++; } });
+        document.querySelectorAll('[data-seen-count]').forEach(function (el) { el.textContent = n; });
+        document.querySelectorAll('[data-seen-bar]').forEach(function (el) {
+            el.style.transform = 'scaleX(' + (cards.length ? n / cards.length : 0) + ')';
+        });
+
+        // Reading time of this page, in the language that is showing
+        function readTime() {
+            var main = document.getElementById('inhalt'), el = document.querySelector('[data-read-time]');
+            if (!main || !el) return;
+            var words = (main.innerText || '').split(/\s+/).filter(function (w) { return /\w/.test(w); }).length;
+            var m = Math.max(1, Math.round(words / (de() ? 200 : 220)));
+            el.textContent = de() ? m + ' Min. Lesezeit' : m + ' min read';
+        }
+        document.addEventListener('langchange', function () { setTimeout(readTime, 30); });
+        readTime();
+
+        // "Key points only": the text steps back, the marked facts stay bright
+        var skim = document.querySelectorAll('.skim-btn');
+        function setSkim(on) {
+            body.classList.toggle('skim', on);
+            skim.forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        }
+        skim.forEach(function (b) { b.addEventListener('click', function () { setSkim(!body.classList.contains('skim')); }); });
+        document.addEventListener('keydown', function (e) {
+            var tag = (e.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
+            if ((e.key === 'k' || e.key === 'K') && skim.length) { e.preventDefault(); setSkim(!body.classList.contains('skim')); }
+        });
+
+        // Pause every animation, remembered between pages
+        var still = document.querySelectorAll('[data-still]');
+        function setStill(on) {
+            window.__still = on; root.classList.toggle('still', on);
+            still.forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+            try { localStorage.setItem('site-still', on ? '1' : '0'); } catch (e) {}
+        }
+        still.forEach(function (b) {
+            b.setAttribute('aria-pressed', window.__still ? 'true' : 'false');
+            b.addEventListener('click', function () { setStill(!window.__still); });
+        });
+
+        // Old one-page links (…/#projects) still land on the right page
+        var old = { story: 'ueber-mich.html', plan: 'plan.html', skills: 'kenntnisse.html', projects: 'projekte.html', terminal: 'terminal.html' };
+        var h = location.hash.slice(1);
+        if (page === 'home' && old[h] && !document.getElementById(h)) location.replace(old[h]);
+
+        // Terminal opened with "/" from another page
+        if (location.hash === '#t') { var ti = document.getElementById('term-in'); if (ti) setTimeout(function () { ti.focus({ preventScroll: true }); }, 500); }
     })();

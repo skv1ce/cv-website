@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://skv1ce.github.io/cv-website/sitemap.xml

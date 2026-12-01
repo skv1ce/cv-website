@@ -16,7 +16,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Security: only this site may load scripts, styles, fonts and images. No trackers, no third parties. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SaRnxOEmtsNYISrKZ9FdOe0IikAifCowSHYOMqHTZY8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SaRnxOEmtsNYISrKZ9FdOe0IikAifCowSHYOMqHTZY8=' 'sha256-Yg48HoCuN/+39EMnzHFa3hWCXf36PI+HyaU2z8MN5Vw=' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Bohdan Krasokha – Ausbildung Fachinformatiker Systemintegration</title>
     <meta name="description" content="Bohdan Krasokha, angehender Fachinformatiker für Systemintegration, sucht einen Ausbildungsplatz in Hamburg für 2027.">
@@ -42,6 +42,10 @@
     <!-- Fonts are served from this site itself: no request to Google or any other third party (DSGVO) -->
     <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <!-- Instant pages: when the pointer rests on a link to another page, the browser prepares it in the background -->
+    <script type="speculationrules">
+    {"prerender": [{"source": "document", "where": {"selector_matches": "a[href$='.html']"}, "eagerness": "moderate"}]}
+    </script>
 
     <script type="application/ld+json">
     {
@@ -69,7 +73,7 @@
         })();
     </script>
 </head>
-<body id="top">
+<body id="top" data-page="home" data-title-de="Bohdan Krasokha – Ausbildung Fachinformatiker Systemintegration" data-title-en="Bohdan Krasokha – Apprenticeship in IT System Integration">
 
     <a class="skip" href="#inhalt"><span lang="de">Zum Inhalt springen</span><span lang="en">Skip to content</span></a>
 
@@ -77,19 +81,24 @@
 
     <header class="site-header" id="site-header">
         <div class="wrap topbar">
-            <a class="brand" href="#top">
+            <a class="brand" href="index.html" aria-current="page">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c13 0 22 9 22 20s-9 18-18 18-13-6-13-12 4-9 9-9 6 3 6 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
                 Bohdan Krasokha
             </a>
             <div class="topbar-right">
                 <nav aria-label="Navigation">
-                    <a href="#story"><span lang="de">Über mich</span><span lang="en">About</span></a>
-                    <a href="#plan">Plan</a>
-                    <a href="#skills"><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
-                    <a href="#projects"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
-                    <a href="#terminal">Terminal</a>
-                    <a href="#contacts"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+                    <a href="ueber-mich.html"><span lang="de">Über mich</span><span lang="en">About</span></a>
+                    <a href="plan.html">Plan</a>
+                    <a href="kenntnisse.html"><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+                    <a href="projekte.html"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+                    <a href="terminal.html">Terminal</a>
+                    <a href="kontakt.html"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
                 </nav>
+                <button class="still-btn" type="button" id="still-btn" data-still aria-pressed="false">
+                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                    <span class="sr"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span>
+                </button>
                 <div class="lang-switch" role="group" aria-label="Sprache / Language">
                     <button type="button" data-set-lang="de" aria-pressed="true" aria-label="DE – Deutsch">DE</button>
                     <button type="button" data-set-lang="en" aria-pressed="false" aria-label="EN – English">EN</button>
@@ -106,24 +115,30 @@
     <!-- Phone menu: opens from the button in the header -->
     <div class="sheet" id="sheet" hidden>
         <nav class="sheet-nav" aria-label="Menü / Menu">
-            <a href="#story"><small>01</small><span lang="de">Über mich</span><span lang="en">About</span></a>
-            <a href="#plan"><small>02</small>Plan</a>
-            <a href="#skills"><small>03</small><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
-            <a href="#projects"><small>04</small><span lang="de">Projekte</span><span lang="en">Projects</span></a>
-            <a href="#terminal"><small>05</small>Terminal</a>
-            <a href="#contacts"><small>06</small><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+            <a href="index.html" aria-current="page"><small>00</small>Start</a>
+            <a href="ueber-mich.html"><small>01</small><span lang="de">Über mich</span><span lang="en">About</span></a>
+            <a href="plan.html"><small>02</small>Plan</a>
+            <a href="kenntnisse.html"><small>03</small><span lang="de">Kenntnisse</span><span lang="en">Skills</span></a>
+            <a href="projekte.html"><small>04</small><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+            <a href="terminal.html"><small>05</small>Terminal</a>
+            <a href="kontakt.html"><small>06</small><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
         </nav>
         <a class="sheet-cv cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
             <span lang="de">Lebenslauf als PDF</span><span lang="en">CV as PDF</span>
         </a>
+        <button class="sheet-still" type="button" data-still aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span class="off"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span><span class="on"><span lang="de">Animationen fortsetzen</span><span lang="en">Resume animations</span></span>
+        </button>
         <p class="sheet-foot">gast@bohdan:~$ <span lang="de">wohin soll's gehen?</span><span lang="en">where to?</span><span class="caret"></span></p>
     </div>
 
     <main id="inhalt" tabindex="-1">
 
         <!-- ================= Hero ================= -->
-        <section class="wrap hero" data-shape="spiral" aria-labelledby="name">
+                <section class="wrap hero" data-shape="spiral" aria-labelledby="name">
             <div class="hero-text">
                 <p class="status"><span class="dot dot-now" aria-hidden="true"></span><span lang="de">Suche einen Ausbildungsplatz für 2027</span><span lang="en">Looking for an apprenticeship from 2027</span></p>
                 <p class="hello"><span lang="de">Hallo, ich bin</span><span lang="en">Hello, I'm</span></p>
@@ -135,7 +150,7 @@
                 </p>
                 <div class="hero-actions">
                     <a class="button shine fillable" href="#contacts"><span lang="de">Kontakt aufnehmen</span><span lang="en">Get in touch</span></a>
-                    <a class="button button-ghost shine fillable" href="#plan"><span lang="de">Meinen Plan ansehen</span><span lang="en">See my plan</span></a>
+                    <a class="button button-ghost shine fillable" href="plan.html"><span lang="de">Meinen Plan ansehen</span><span lang="en">See my plan</span></a>
                 </div>
                 <a class="cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
@@ -169,421 +184,114 @@
                 <span class="f f-b" style="--dur:18s;--del:-6s" aria-hidden="true"><span>r = a · e<sup>bθ</sup></span></span>
             </div>
 
-            <a class="scroll-cue" href="#story" aria-label="Weiter / Scroll down"></a>
+            <a class="scroll-cue" href="#ueberblick" aria-label="Weiter / Scroll down"></a>
         </section>
 
+        <!-- ================= At a glance: the 10-second version ================= -->
         <div class="wrap">
-
-            <!-- ================= Story ================= -->
-            <section class="section" id="story" data-shape="waves" aria-labelledby="story-title">
-                <div class="side reveal">
-                    <h2 id="story-title"><span lang="de">Über mich</span><span lang="en">About me</span></h2>
-                    <figure class="fig" aria-hidden="true">
-                        <canvas data-fig="golden"></canvas>
-                        <figcaption><span lang="de">φ – der goldene Schnitt</span><span lang="en">φ – the golden ratio</span></figcaption>
-                    </figure>
+            <section class="glance" id="ueberblick" data-shape="waves" aria-labelledby="glance-title">
+                <div class="glance-head reveal">
+                    <h2 id="glance-title"><span lang="de">Auf einen Blick</span><span lang="en">At a glance</span></h2>
+                    <p><span lang="de">Das Wichtigste in zehn Sekunden. Details liegen eine Seite tiefer.</span><span lang="en">The essentials in ten seconds. The details are one page deeper.</span></p>
                 </div>
-                <div class="section-body">
-                    <p class="lead reveal">
-                        <span lang="de">Angefangen hat es mit Videos. Als Kind habe ich in After Effects und Alight Motion geschnitten und animiert – stundenlang, nur um zu verstehen, wie ein Effekt funktioniert.</span>
-                        <span lang="en">It started with videos. As a kid I cut and animated in After Effects and Alight Motion – for hours, just to understand how an effect worked.</span>
-                    </p>
-                    <p class="reveal" style="--d:.08s">
-                        <span lang="de">Irgendwann wollte ich nicht mehr nur wissen, wie ein Programm funktioniert, sondern auch der Computer darunter. Ich habe Rechner zusammengebaut, Windows neu aufgesetzt und mein Heimnetz eingerichtet. Heute zieht es mich zu dem Teil der IT, auf dem alles andere läuft: <strong>Netzwerke, Server und Benutzerkonten.</strong></span>
-                        <span lang="en">At some point I didn't just want to know how a program works, but also the computer underneath it. I built PCs, reinstalled Windows and set up my home network. Today I'm drawn to the part of IT everything else runs on: <strong>networks, servers and user accounts.</strong></span>
-                    </p>
-                    <p class="reveal" style="--d:.16s">
-                        <span lang="de">Bevor ich nach Hamburg kam, habe ich in Polen auf dem Bau gearbeitet – Fassaden gedämmt, Gerüste aufgebaut, Beton gemischt. Dort habe ich gelernt, früh anzufangen und eine Arbeit sauber zu Ende zu bringen. Genau so gehe ich jetzt an die IT heran: Schritt für Schritt.</span>
-                        <span lang="en">Before I came to Hamburg, I worked in construction in Poland – insulating façades, putting up scaffolding, mixing concrete. That taught me to start early and finish a job properly. That's how I approach IT now: step by step.</span>
-                    </p>
-                    <p class="reveal" style="--d:.24s">
-                        <span lang="de"><strong>Wie ich lerne:</strong> mit Online-Kursen und mit KI. Claude ist mein Lernpartner – ich lasse mir Themen wie Subnetting erklären, plane damit meine Vorbereitung und habe diese Website zusammen mit der KI gebaut. Design und Inhalt kommen von mir, beim Code hilft mir die KI, und ich frage nach, bis ich verstehe, was passiert.</span>
-                        <span lang="en"><strong>How I learn:</strong> with online courses and with AI. Claude is my learning partner – it explains topics like subnetting, helps me plan my preparation, and I built this website together with it. Design and content are mine, the AI helps with the code, and I keep asking until I understand what's going on.</span>
-                    </p>
-
-                    <div class="de-panel reveal" style="--d:.3s">
-                        <div class="dtz">
-                            <p class="dtz-head"><span>DTZ · B1</span><span lang="de">Prüfung 09/2026</span><span lang="en">exam 09/2026</span></p>
-                            <ul class="bars">
-                                <li style="--v:1"><span class="bl"><span lang="de">Sprechen</span><span lang="en">Speaking</span></span><span class="bt"><i></i></span><b>100/100</b></li>
-                                <li style="--v:.889"><span class="bl"><span lang="de">Hören &amp; Lesen</span><span lang="en">Listening &amp; reading</span></span><span class="bt"><i></i></span><b>40/45</b></li>
-                                <li style="--v:.9"><span class="bl"><span lang="de">Schreiben</span><span lang="en">Writing</span></span><span class="bt"><i></i></span><b>18/20</b></li>
-                            </ul>
-                            <p class="dtz-foot"><span lang="de">Als Nächstes: B2. Gelernt im Kurs, im Sprachclub – und …</span><span lang="en">Next: B2. Learned in class, in a language club – and …</span></p>
-                        </div>
-                        <figure class="mc">
-                            <img src="img/projects/minecraft-700.webp" srcset="img/projects/minecraft-700.webp 700w, img/projects/minecraft-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 22rem" width="700" height="394" loading="lazy" decoding="async" alt="Minecraft mit dem Mod „Learn or Die: Language Teacher“: 31 Wörter gelernt, 0 Tode">
-                            <figcaption><span lang="de">… in Minecraft: Der Mod „Learn or Die“ fragt Vokabeln ab. Falsche Antwort = ein Herz weniger.</span><span lang="en">… in Minecraft: the mod “Learn or Die” quizzes vocabulary. Wrong answer = one heart less.</span></figcaption>
-                        </figure>
-                    </div>
+                <div class="glance-grid reveal" style="--d:.08s">
+                    <a class="fact shine" href="plan.html"><small><span lang="de">Ziel</span><span lang="en">Goal</span></small><b><span lang="de">Ausbildung FISI</span><span lang="en">IT apprenticeship</span></b><span class="v"><span lang="de">Fachinformatiker für Systemintegration · Hamburg · August 2027</span><span lang="en">IT specialist for system integration · Hamburg · August 2027</span></span><span class="go" aria-hidden="true">→</span></a>
+                    <a class="fact shine" href="ueber-mich.html"><small><span lang="de">Deutsch</span><span lang="en">German</span></small><b><span lang="de">B1 bestanden</span><span lang="en">B1 passed</span></b><span class="v"><span lang="de">DTZ 09/2026 · Sprechen 100/100 · nächstes Ziel B2</span><span lang="en">DTZ 09/2026 · speaking 100/100 · next goal B2</span></span><span class="go" aria-hidden="true">→</span></a>
+                    <a class="fact shine" href="plan.html"><small><span lang="de">Gerade jetzt</span><span lang="en">Right now</span></small><b>Google IT Support</b><span class="v"><span lang="de">Coursera-Kurs · dazu Berufsorientierung (MOVE)</span><span lang="en">Coursera course · plus career orientation (MOVE)</span></span><span class="go" aria-hidden="true">→</span></a>
+                    <a class="fact shine" href="projekt-laptop.html"><small><span lang="de">Praxis</span><span lang="en">Hands-on</span></small><b><span lang="de">Laptop gewartet</span><span lang="en">Laptop serviced</span></b><span class="v"><span lang="de">MSI GE75: Paste und Putty erneuert, Akku und BIOS geprüft</span><span lang="en">MSI GE75: paste and putty renewed, battery and BIOS checked</span></span><span class="go" aria-hidden="true">→</span></a>
                 </div>
             </section>
 
-            <!-- ================= Plan ================= -->
-            <section class="section section-wide" id="plan" data-shape="sphere" aria-labelledby="plan-title">
-                <div class="section-head reveal">
-                    <h2 id="plan-title"><span lang="de">Mein Plan bis 2027</span><span lang="en">My plan to 2027</span></h2>
-                    <div>
-                        <p class="lead">
-                            <span lang="de">Kein gerader Weg, sondern mehrere Stränge gleichzeitig – die alle beim selben Ziel ankommen.</span>
-                            <span lang="en">Not one straight line, but several strands at once – all arriving at the same goal.</span>
-                        </p>
-                        <ul class="legend">
-                            <li><span class="dot dot-done"></span><span lang="de">Geschafft</span><span lang="en">Done</span></li>
-                            <li><span class="dot dot-now"></span><span lang="de">Läuft gerade</span><span lang="en">In progress</span></li>
-                            <li><span class="dot dot-next"></span><span lang="de">Als Nächstes</span><span lang="en">Next</span></li>
-                            <li><span class="dot dot-planned"></span><span lang="de">Geplant</span><span lang="en">Planned</span></li>
-                        </ul>
-                    </div>
+            <!-- ================= Pages ================= -->
+            <section class="pages" id="seiten" aria-labelledby="pages-title">
+                <div class="pages-head reveal">
+                    <h2 id="pages-title"><span lang="de">Alles über mich – Seite für Seite</span><span lang="en">Everything about me – page by page</span></h2>
+                    <p class="seen-meter"><span lang="de">Angesehen</span><span lang="en">Viewed</span>: <b data-seen-count>0</b> / 6<i><s data-seen-bar></s></i></p>
                 </div>
-
-                <div class="tree" id="tree">
-                    <svg class="tree-lines" id="tree-lines" aria-hidden="true"></svg>
-
-                    <div class="stage">
-                        <div class="node done" id="n-b1" data-to="n-orient n-google" tabindex="0">
-                            <span class="state"><span class="dot dot-done"></span><span lang="de">Geschafft</span><span lang="en">Done</span></span>
-                            <h3><span lang="de">Deutsch B1 (DTZ)</span><span lang="en">German B1 (DTZ)</span></h3>
-                            <p><span lang="de">Bestanden 09/2026 · Sprechen 100/100</span><span lang="en">Passed 09/2026 · speaking 100/100</span></p>
-                        </div>
-                    </div>
-
-                    <div class="stage">
-                        <div class="node now" id="n-orient" data-to="n-job" tabindex="0">
-                            <span class="state"><span class="dot dot-now"></span><span lang="de">Läuft gerade</span><span lang="en">In progress</span></span>
-                            <h3><span lang="de">Berufsorientierung (MOVE)</span><span lang="en">Career orientation (MOVE)</span></h3>
-                            <p><span lang="de">Coaching und Bewerbungen, Hamburg</span><span lang="en">Coaching and applications, Hamburg</span></p>
-                        </div>
-                        <div class="node now" id="n-google" data-to="n-job" tabindex="0">
-                            <span class="state"><span class="dot dot-now"></span><span lang="de">Läuft gerade</span><span lang="en">In progress</span></span>
-                            <h3>Google IT Support</h3>
-                            <p><span lang="de">Coursera: Hardware, Betriebssysteme, Netzwerke, Sicherheit</span><span lang="en">Coursera: hardware, operating systems, networking, security</span></p>
-                        </div>
-                    </div>
-
-                    <div class="stage">
-                        <div class="node" id="n-job" data-to="n-b2 n-cisco n-homelab n-python" tabindex="0">
-                            <span class="state"><span class="dot dot-next"></span><span lang="de">Als Nächstes</span><span lang="en">Next</span></span>
-                            <h3><span lang="de">Nebenjob</span><span lang="en">Part-time job</span></h3>
-                            <p><span lang="de">Arbeiten – und nach der Arbeit weiterlernen</span><span lang="en">Work – and keep learning after hours</span></p>
-                        </div>
-                    </div>
-
-                    <div class="stage">
-                        <div class="node" id="n-b2" data-to="n-intern" tabindex="0">
-                            <span class="state"><span class="dot dot-next"></span><span lang="de">Parallel</span><span lang="en">In parallel</span></span>
-                            <h3><span lang="de">Deutsch B2</span><span lang="en">German B2</span></h3>
-                            <p><span lang="de">Kurs nach der Arbeit</span><span lang="en">Evening course</span></p>
-                        </div>
-                        <div class="node" id="n-homelab" data-to="n-intern" tabindex="0">
-                            <span class="state"><span class="dot dot-next"></span><span lang="de">Als Nächstes</span><span lang="en">Next</span></span>
-                            <h3>Homelab</h3>
-                            <p><span lang="de">Ubuntu Server, Windows Server, AD in VirtualBox</span><span lang="en">Ubuntu Server, Windows Server, AD in VirtualBox</span></p>
-                        </div>
-                        <div class="node" id="n-python" data-to="n-intern" tabindex="0">
-                            <span class="state"><span class="dot dot-next"></span><span lang="de">Parallel</span><span lang="en">In parallel</span></span>
-                            <h3>Python – CS50P</h3>
-                            <p><span lang="de">Harvard, online</span><span lang="en">Harvard, online</span></p>
-                        </div>
-                        <div class="node" id="n-cisco" data-to="n-intern" tabindex="0">
-                            <span class="state"><span class="dot dot-next"></span><span lang="de">Parallel</span><span lang="en">In parallel</span></span>
-                            <h3>Cisco Networking Basics</h3>
-                            <p><span lang="de">IP, DNS, DHCP, Subnetting</span><span lang="en">IP, DNS, DHCP, subnetting</span></p>
-                        </div>
-                    </div>
-
-                    <div class="stage">
-                        <div class="node planned" id="n-intern" data-to="n-goal" tabindex="0">
-                            <span class="state"><span class="dot dot-planned"></span><span lang="de">Geplant</span><span lang="en">Planned</span></span>
-                            <h3><span lang="de">Praktikum</span><span lang="en">Internship</span></h3>
-                            <p><span lang="de">IT-Alltag erleben – ich bin offen für Angebote</span><span lang="en">See real IT work – open to offers</span></p>
-                        </div>
-                    </div>
-
-                    <div class="stage">
-                        <div class="node goal" id="n-goal" tabindex="0">
-                            <span class="state"><span lang="de">Das Ziel</span><span lang="en">The goal</span></span>
-                            <h3><span lang="de">Ausbildung Fachinformatiker für Systemintegration</span><span lang="en">Apprenticeship: IT specialist for system integration</span></h3>
-                            <p><span lang="de">Hamburg, August 2027</span><span lang="en">Hamburg, August 2027</span></p>
-                        </div>
-                    </div>
+                <div class="page-grid reveal" style="--d:.08s">
+                    <a class="pcard" href="ueber-mich.html" data-visit="about">
+                        <span class="vis"><span class="vis-path" aria-hidden="true"><span>Video</span><i></i><span><span lang="de">Bau</span><span lang="en">Site</span></span><i></i><span class="on">IT</span></span></span>
+                        <span class="seen-tag"><span lang="de">✓ angesehen</span><span lang="en">✓ viewed</span></span>
+                        <span class="body">
+                            <span class="no">01</span>
+                            <span class="pc-title"><span lang="de">Über mich</span><span lang="en">About me</span></span>
+                            <span class="pc-text"><span lang="de">Vom Videoschnitt zur IT – und warum Netzwerke.</span><span lang="en">From video editing to IT – and why networks.</span></span>
+                            <span class="row"><span><span lang="de">1 Min.</span><span lang="en">1 min</span></span><span aria-hidden="true">→</span></span>
+                        </span>
+                    </a>
+                    <a class="pcard" href="plan.html" data-visit="plan">
+                        <span class="vis"><span class="vis-plan" aria-hidden="true"><i class="d"></i><b></b><i class="n"></i><b></b><i></i><b></b><i class="p"></i><b></b><i class="g"></i></span></span>
+                        <span class="seen-tag"><span lang="de">✓ angesehen</span><span lang="en">✓ viewed</span></span>
+                        <span class="body">
+                            <span class="no">02</span>
+                            <span class="pc-title"><span lang="de">Mein Plan bis 2027</span><span lang="en">My plan to 2027</span></span>
+                            <span class="pc-text"><span lang="de">Mehrere Stränge, ein Ziel: Ausbildung 2027.</span><span lang="en">Several strands, one goal: apprenticeship 2027.</span></span>
+                            <span class="row"><span><span lang="de">1 Min.</span><span lang="en">1 min</span></span><span aria-hidden="true">→</span></span>
+                        </span>
+                    </a>
+                    <a class="pcard" href="kenntnisse.html" data-visit="skills">
+                        <span class="vis"><span class="vis-bars" aria-hidden="true"><i style="--v:.92"></i><i style="--v:.66"></i><i style="--v:.8"></i></span></span>
+                        <span class="seen-tag"><span lang="de">✓ angesehen</span><span lang="en">✓ viewed</span></span>
+                        <span class="body">
+                            <span class="no">03</span>
+                            <span class="pc-title"><span lang="de">Kenntnisse</span><span lang="en">Skills</span></span>
+                            <span class="pc-text"><span lang="de">Was ich kann, was ich lerne, was ich mitbringe.</span><span lang="en">What I can do, what I'm learning, what I bring.</span></span>
+                            <span class="row"><span><span lang="de">1 Min.</span><span lang="en">1 min</span></span><span aria-hidden="true">→</span></span>
+                        </span>
+                    </a>
+                    <a class="pcard" href="projekte.html" data-visit="projects">
+                        <span class="vis"><img src="img/projects/repair-after-800.webp" width="800" height="600" loading="lazy" decoding="async" alt=""></span>
+                        <span class="seen-tag"><span lang="de">✓ angesehen</span><span lang="en">✓ viewed</span></span>
+                        <span class="body">
+                            <span class="no">04</span>
+                            <span class="pc-title"><span lang="de">Projekte</span><span lang="en">Projects</span></span>
+                            <span class="pc-text"><span lang="de">Laptop-Wartung, Wallpaper-Serie, eigene Lern-App.</span><span lang="en">Laptop service, wallpaper series, my own learning app.</span></span>
+                            <span class="row"><span><span lang="de">2 Min.</span><span lang="en">2 min</span></span><span aria-hidden="true">→</span></span>
+                        </span>
+                    </a>
+                    <a class="pcard" href="terminal.html" data-visit="terminal">
+                        <span class="vis"><span class="vis-term" aria-hidden="true"><span class="pt">gast@bohdan:~</span>$<span class="pt"> help</span><i></i></span></span>
+                        <span class="seen-tag"><span lang="de">✓ angesehen</span><span lang="en">✓ viewed</span></span>
+                        <span class="body">
+                            <span class="no">05</span>
+                            <span class="pc-title"><span lang="de">Fragen Sie mein Terminal</span><span lang="en">Ask my terminal</span></span>
+                            <span class="pc-text"><span lang="de">Fragen Sie mich per Befehl – probieren Sie help.</span><span lang="en">Ask me by command – try help.</span></span>
+                            <span class="row"><span><span lang="de">1 Min.</span><span lang="en">1 min</span></span><span aria-hidden="true">→</span></span>
+                        </span>
+                    </a>
+                    <a class="pcard" href="kontakt.html" data-visit="contact">
+                        <span class="vis"><span class="vis-contact" aria-hidden="true"><img src="img/avatar-240.webp" width="240" height="240" loading="lazy" alt=""><i></i></span></span>
+                        <span class="seen-tag"><span lang="de">✓ angesehen</span><span lang="en">✓ viewed</span></span>
+                        <span class="body">
+                            <span class="no">06</span>
+                            <span class="pc-title"><span lang="de">Kontakt</span><span lang="en">Contact</span></span>
+                            <span class="pc-text"><span lang="de">E-Mail, LinkedIn, GitHub und Lebenslauf.</span><span lang="en">Email, LinkedIn, GitHub and CV.</span></span>
+                            <span class="row"><span><span lang="de">1 Min.</span><span lang="en">1 min</span></span><span aria-hidden="true">→</span></span>
+                        </span>
+                    </a>
                 </div>
-                <span class="f hide-sm" style="right:3%;top:9%;--dur:16s" aria-hidden="true"><span>2<sup>n</sup> − 2</span></span>
-                <span class="f mono hide-sm" style="right:16%;top:20%;--dur:20s;--del:-8s" aria-hidden="true"><span>255.255.255.0 = /24</span></span>
-            </section>
-
-            <!-- ================= Skills ================= -->
-            <section class="section" id="skills" data-shape="helix" aria-labelledby="skills-title">
-                <div class="side reveal">
-                    <h2 id="skills-title"><span lang="de">Kenntnisse</span><span lang="en">Skills</span></h2>
-                    <figure class="fig" aria-hidden="true">
-                        <canvas data-fig="tesseract"></canvas>
-                        <figcaption><span lang="de">Tesserakt – ein Würfel in vier Dimensionen</span><span lang="en">Tesseract – a cube in four dimensions</span></figcaption>
-                    </figure>
-                </div>
-                <div class="skills">
-                    <div class="card shine tilt reveal">
-                        <h3><span class="dot dot-done" aria-hidden="true"></span><span lang="de">Das kann ich</span><span lang="en">What I can do</span></h3>
-                        <ul>
-                            <li><strong>Windows</strong><span class="detail"><span lang="de">Installieren, einrichten, Treiber und Updates</span><span lang="en">Install, set up, drivers and updates</span></span></li>
-                            <li><strong>PC-Hardware</strong><span class="detail"><span lang="de">Rechner zusammenbauen, RAM und SSD tauschen</span><span lang="en">Build PCs, swap RAM and SSDs</span></span></li>
-                            <li><strong><span lang="de">Laptop-Wartung</span><span lang="en">Laptop service</span></strong><span class="detail"><span lang="de">Paste und Putty erneuern, Akku prüfen</span><span lang="en">Renew paste and putty, check the battery</span></span></li>
-                            <li><strong><span lang="de">Heimnetzwerk</span><span lang="en">Home network</span></strong><span class="detail"><span lang="de">Router und WLAN einrichten, IP-Adressen finden</span><span lang="en">Set up routers and Wi-Fi, find IP addresses</span></span></li>
-                            <li><strong><span lang="de">Kommandozeile</span><span lang="en">Command line</span></strong><span class="detail"><span lang="de">ping, ipconfig und Co. in cmd, PowerShell und Linux</span><span lang="en">ping, ipconfig and friends in cmd, PowerShell and Linux</span></span></li>
-                            <li><strong>Websites</strong><span class="detail"><span lang="de">HTML, CSS, JavaScript, Git, GitHub Pages – diese Seite</span><span lang="en">HTML, CSS, JavaScript, Git, GitHub Pages – this site</span></span></li>
-                            <li><strong><span lang="de">Video und Animation</span><span lang="en">Video and animation</span></strong><span class="detail">After Effects, Alight Motion</span></li>
-                        </ul>
-                    </div>
-                    <div class="card shine tilt reveal" style="--d:.1s">
-                        <h3><span class="dot dot-now" aria-hidden="true"></span><span lang="de">Das lerne ich</span><span lang="en">What I'm learning</span></h3>
-                        <ul>
-                            <li><strong><span lang="de">Linux-Grundlagen</span><span lang="en">Linux basics</span></strong><span class="detail"><span lang="de">Ubuntu, Terminal, Rechte, Kernel-Grundlagen</span><span lang="en">Ubuntu, terminal, permissions, kernel basics</span></span></li>
-                            <li><strong><span lang="de">Netzwerke</span><span lang="en">Networking</span></strong><span class="detail"><span lang="de">IPv4/IPv6, DNS, DHCP, Subnetting – Fehlersuche nach OSI ab Layer 1</span><span lang="en">IPv4/IPv6, DNS, DHCP, subnetting – OSI troubleshooting from layer 1</span></span></li>
-                            <li><strong>Windows Server &amp; Active Directory</strong><span class="detail"><span lang="de">Benutzer, Gruppen und Domänen</span><span lang="en">Users, groups and domains</span></span></li>
-                            <li><strong><span lang="de">Skripte</span><span lang="en">Scripting</span></strong><span class="detail">Bash, PowerShell, Python</span></li>
-                        </ul>
-                    </div>
-                    <div class="card shine tilt reveal" style="--d:.2s">
-                        <h3><span class="dot dot-next" aria-hidden="true"></span><span lang="de">Sprachen und Stärken</span><span lang="en">Languages and strengths</span></h3>
-                        <ul>
-                            <li><strong><span lang="de">Sprachen</span><span lang="en">Languages</span></strong><span class="detail"><span lang="de">Ukrainisch, Russisch, Englisch B2, Deutsch B1 (Ziel B2)</span><span lang="en">Ukrainian, Russian, English B2, German B1 (aiming for B2)</span></span></li>
-                            <li><strong><span lang="de">Lernen mit KI</span><span lang="en">Learning with AI</span></strong><span class="detail"><span lang="de">Themen erklären lassen, nachfragen, bis ich es verstehe</span><span lang="en">Getting topics explained, asking until I understand</span></span></li>
-                            <li><strong><span lang="de">Mathe und Raumdenken</span><span lang="en">Maths and spatial thinking</span></strong><span class="detail"><span lang="de">Besonders Algebra und Geometrie</span><span lang="en">Especially algebra and geometry</span></span></li>
-                            <li><strong><span lang="de">Anpacken</span><span lang="en">Hands-on</span></strong><span class="detail"><span lang="de">Ausdauer und Teamarbeit vom Bau</span><span lang="en">Stamina and teamwork from construction</span></span></li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ================= Projects ================= -->
-            <section class="section" id="projects" data-shape="circuit" aria-labelledby="projects-title">
-                <div class="side reveal">
-                    <h2 id="projects-title"><span lang="de">Projekte</span><span lang="en">Projects</span></h2>
-                    <figure class="fig" aria-hidden="true">
-                        <canvas data-fig="chip"></canvas>
-                        <figcaption><span lang="de">Ein Chip im BGA-Gehäuse, wie auf meiner Platine</span><span lang="en">A chip in a BGA package, like on my board</span></figcaption>
-                    </figure>
-                </div>
-
-                <div class="projects">
-                    <p class="lead reveal">
-                        <span lang="de">Dinge, die ich wirklich gemacht habe – nicht nur gelernt.</span>
-                        <span lang="en">Things I have actually done – not just studied.</span>
-                    </p>
-
-                    <!-- Laptop repair -->
-                    <article class="project project-main reveal" aria-labelledby="p-repair">
-                        <div class="compare" id="compare">
-                            <img class="compare-img" src="img/projects/repair-after-1400.webp" srcset="img/projects/repair-after-800.webp 800w, img/projects/repair-after-1400.webp 1400w" sizes="(max-width: 860px) 92vw, 52rem" width="1400" height="1050" loading="lazy" decoding="async" alt="Nachher: Grafikchip, Grafikspeicher und Spannungswandler gereinigt">
-                            <div class="compare-before">
-                                <img class="compare-img" src="img/projects/repair-before-1400.webp" srcset="img/projects/repair-before-800.webp 800w, img/projects/repair-before-1400.webp 1400w" sizes="(max-width: 860px) 92vw, 52rem" width="1400" height="1050" loading="lazy" decoding="async" alt="Vorher: ausgetrocknete Wärmeleitpaste und alte Wärmeleitmasse">
-                            </div>
-                            <span class="ticks" aria-hidden="true"></span>
-                            <span class="meta" aria-hidden="true">MSI GE75 · GPU / VRAM / VRM</span>
-                            <div class="compare-line" aria-hidden="true"><span class="compare-knob"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
-                            <span class="compare-tag before" aria-hidden="true"><span lang="de">Vorher</span><span lang="en">Before</span></span>
-                            <span class="compare-tag after" aria-hidden="true"><span lang="de">Gereinigt</span><span lang="en">Cleaned</span></span>
-                            <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Vorher und nachher vergleichen / compare before and after">
-                        </div>
-                        <div class="project-body">
-                            <p class="kicker"><span lang="de">Hardware · Wartung · Diagnose</span><span lang="en">Hardware · maintenance · diagnostics</span></p>
-                            <h3 id="p-repair"><span lang="de">Laptop-Wartung: MSI GE75 Raider</span><span lang="en">Laptop service: MSI GE75 Raider</span></h3>
-                            <p>
-                                <span lang="de">Mein Gaming-Laptop ist rund sechs Jahre alt. Ich habe ihn selbst geöffnet, die ausgetrocknete Wärmeleitpaste und die alte Wärmeleitmasse von Prozessor, Grafikchip (RTX 2070), Grafikspeicher und Spannungswandlern entfernt, Staub mit Druckgas herausgeblasen und alles neu aufgetragen. Das Ziel: weniger Hitze, weniger Lärm.</span>
-                                <span lang="en">My gaming laptop is about six years old. I opened it myself, removed the dried-out thermal paste and the old thermal putty from the CPU, the graphics chip (RTX 2070), the video memory and the voltage regulators, blew out the dust with compressed gas and applied everything new. The goal: less heat, less noise.</span>
-                            </p>
-
-                            <ol class="steps">
-                                <li><span lang="de">Öffnen, Akku abklemmen, Kühler abschrauben</span><span lang="en">Open it, disconnect the battery, unscrew the cooler</span></li>
-                                <li><span lang="de">Alte Paste und Masse entfernen</span><span lang="en">Remove old paste and putty</span></li>
-                                <li><span lang="de">Chips und Kühlkörper reinigen</span><span lang="en">Clean the chips and the heatsink</span></li>
-                                <li><span lang="de">Neue Paste und Putty</span><span lang="en">New paste and putty</span></li>
-                                <li><span lang="de">Zusammenbauen und testen</span><span lang="en">Reassemble and test</span></li>
-                            </ol>
-
-                            <ul class="kit" aria-label="Werkzeug und Material / Tools and materials">
-                                <li><img src="img/projects/kit-mx2.webp" width="240" height="240" loading="lazy" alt=""><span><b>Arctic MX-2</b><span lang="de">Paste für CPU &amp; GPU</span><span lang="en">paste for CPU &amp; GPU</span></span></li>
-                                <li><img src="img/projects/kit-putty.webp" width="240" height="240" loading="lazy" alt=""><span><b>TG Putty Pro</b><span lang="de">für Speicher &amp; Wandler</span><span lang="en">for VRAM &amp; VRMs</span></span></li>
-                                <li><img src="img/projects/kit-druckgas.webp" width="240" height="240" loading="lazy" alt=""><span><b><span lang="de">Druckgas</span><span lang="en">Compressed gas</span></b><span lang="de">gegen Staub im Kühler</span><span lang="en">for dust in the cooler</span></span></li>
-                            </ul>
-
-                            <div class="project-split">
-                                <figure class="detail">
-                                    <span class="loupe">
-                                    <img src="img/projects/repair-gpu-600.webp" srcset="img/projects/repair-gpu-600.webp 600w, img/projects/repair-gpu-1000.webp 1000w" sizes="(max-width: 640px) 92vw, 18rem" width="600" height="450" loading="lazy" decoding="async" alt="Nahaufnahme: der gereinigte Grafikchip">
-                                    <span class="ticks" aria-hidden="true"></span></span>
-                                    <figcaption><span lang="de">Der Grafikchip nach der Reinigung</span><span lang="en">The graphics chip after cleaning</span></figcaption>
-                                </figure>
-                                <div>
-                                    <p class="mini-title"><span lang="de">Danach habe ich weiter geprüft</span><span lang="en">Then I kept checking</span></p>
-                                    <ul class="checks">
-                                        <li><span lang="de">Akku-Report mit <code>powercfg /batteryreport</code> ausgewertet: noch rund 68&nbsp;% der ursprünglichen Kapazität</span><span lang="en">Read the battery report from <code>powercfg /batteryreport</code>: about 68% of the original capacity left</span></li>
-                                        <li><span lang="de">Passende Ersatzlüfter über die Teilenummern im Service-Handbuch bestimmt</span><span lang="en">Found matching replacement fans by their part numbers in the service manual</span></li>
-                                        <li><span lang="de">Prozessortakt untersucht: Turbo Boost, Speed Shift und C-States im BIOS geprüft</span><span lang="en">Looked into CPU clock behaviour: checked Turbo Boost, Speed Shift and C-states in the BIOS</span></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <ul class="tags" aria-label="Themen / Topics"><li>Hardware</li><li><span lang="de">Wärmeleitpaste</span><span lang="en">Thermal paste</span></li><li>Putty</li><li>powercfg</li><li>BIOS</li></ul>
-                        </div>
-                    </article>
-
-                    <div class="project-pair">
-                        <!-- Wallpaper design -->
-                        <article class="project reveal" style="--d:.05s" aria-labelledby="p-wall">
-                            <figure class="project-media device-media">
-                                <div class="laptop">
-                                    <div class="laptop-lid">
-                                        <img src="img/projects/wallpaper-1400.webp" srcset="img/projects/wallpaper-800.webp 800w, img/projects/wallpaper-1400.webp 1400w" sizes="(max-width: 860px) 86vw, 24rem" width="1400" height="788" loading="lazy" decoding="async" alt="Wallpaper: eine graue Spirale wie eine Muschel auf hellgrauem Verlauf">
-                                    </div>
-                                    <div class="laptop-base" aria-hidden="true"></div>
-                                </div>
-                                <figcaption><span lang="de">Auf meinem Laptop – nach einem Foto vom Bildschirm</span><span lang="en">On my laptop – from a photo of the screen</span></figcaption>
-                            </figure>
-                            <div class="project-body">
-                                <p class="kicker"><span lang="de">Design · Python</span><span lang="en">Design · Python</span></p>
-                                <h3 id="p-wall"><span lang="de">Wallpaper-Serie „Mein Stil“</span><span lang="en">Wallpaper series “My style”</span></h3>
-                                <p>
-                                    <span lang="de">Ich wollte Hintergründe, die genau zu mir passen: eine große, ruhige Form, nur Schwarz, Weiß und Grau, Licht von einer Seite, scharfe Kanten und eine Spirale nach dem goldenen Schnitt. Stil und Auswahl kommen von mir, gerendert wurde mit Python-Code (NumPy), den ich mit KI-Hilfe geschrieben habe – in Full HD und 4K, dazu Animationen als Endlosschleife.</span>
-                                    <span lang="en">I wanted backgrounds that fit me exactly: one large, calm shape, only black, white and grey, light from one side, sharp edges and a spiral based on the golden ratio. The style and the choices are mine; it was rendered with Python code (NumPy) that I wrote with AI help – in Full HD and 4K, plus seamless looping animations.</span>
-                                </p>
-                                <p class="note"><span lang="de">Dieselbe Formensprache steckt auch in dieser Website.</span><span lang="en">The same visual language runs through this website.</span></p>
-                                <ul class="tags" aria-label="Themen / Topics"><li>Art Direction</li><li>Python</li><li>NumPy</li><li>4K</li></ul>
-                            </div>
-                        </article>
-
-                        <!-- Projekt Bankai -->
-                        <article class="project reveal" style="--d:.12s" aria-labelledby="p-bankai">
-                            <figure class="project-media bankai">
-                                <div class="bk" aria-hidden="true">
-                                    <div class="bk-bar"><span class="bk-brand">Projekt Bankai</span><span class="bk-sync"><i></i>sync</span></div>
-                                    <div class="bk-modes"><span>Minimum</span><span>Leicht</span><span class="on">Shikai</span><span>Bankai</span></div>
-                                    <div class="bk-main">
-                                        <svg class="bk-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="bk-arc" cx="50" cy="50" r="42" pathLength="100"/><text x="50" y="49">25:00</text><text class="bk-sub" x="50" y="63">Fokus</text></svg>
-                                        <ul class="bk-list">
-                                            <li class="done">IT-Kurs: ein Modul</li>
-                                            <li class="done">Praxis in der VM</li>
-                                            <li>Bewerbung nachfassen</li>
-                                            <li>Thema laut auf Deutsch</li>
-                                        </ul>
-                                    </div>
-                                    <div class="bk-week"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i></div>
-                                </div>
-                                <figcaption><span lang="de">Schema der Oberfläche</span><span lang="en">Sketch of the interface</span></figcaption>
-                            </figure>
-                            <div class="project-body">
-                                <p class="kicker"><span lang="de">Web-App · Planung</span><span lang="en">Web app · planning</span></p>
-                                <h3 id="p-bankai">Projekt Bankai</h3>
-                                <p>
-                                    <span lang="de">Meine eigene Lern-App für den Weg zur Ausbildung. Sie läuft im Browser auf PC und Handy und gleicht sich zwischen beiden ab.</span>
-                                    <span lang="en">My own learning app for the road to the apprenticeship. It runs in the browser on PC and phone and stays in sync between both.</span>
-                                </p>
-                                <ul class="checks">
-                                    <li><span lang="de">Wochenplan bis August 2027 mit Tagesmodi</span><span lang="en">Weekly plan up to August 2027 with day modes</span></li>
-                                    <li><span lang="de">Bewerbungs-Tracker mit Phasen und Erinnerungen</span><span lang="en">Application tracker with stages and reminders</span></li>
-                                    <li><span lang="de">Vokabel- und Interview-Trainer mit Sprachausgabe</span><span lang="en">Vocabulary and interview trainer with speech output</span></li>
-                                    <li><span lang="de">Spickzettel: Subnetting, Windows, Linux, SQL</span><span lang="en">Cheat sheets: subnetting, Windows, Linux, SQL</span></li>
-                                </ul>
-                                <p class="note"><span lang="de">Die App ist privat, weil meine eigenen Daten darin stehen; im Gespräch zeige ich sie gern.</span><span lang="en">The app is private because my own data is in it – I'm happy to show it in an interview.</span></p>
-                                <ul class="tags" aria-label="Themen / Topics"><li>HTML · CSS · JS</li><li>Sync</li><li><span lang="de">Planung</span><span lang="en">Planning</span></li></ul>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-                <span class="f hide-sm" style="right:3%;top:3%;--dur:18s" aria-hidden="true"><span>P = U · I</span></span>
-                <span class="f mono hide-sm" style="left:1%;bottom:4%;--dur:20s;--del:-7s" aria-hidden="true"><span>powercfg /batteryreport</span></span>
-            </section>
-
-            <!-- ================= Terminal ================= -->
-            <section class="section" id="terminal" data-shape="grid" aria-labelledby="terminal-title">
-                <div class="side reveal">
-                    <h2 id="terminal-title"><span lang="de">Frag mein Terminal</span><span lang="en">Ask my terminal</span></h2>
-                    <figure class="fig" aria-hidden="true">
-                        <canvas data-fig="caffeine"></canvas>
-                        <figcaption><span lang="de">Koffein, C₈H₁₀N₄O₂ – mein Treibstoff</span><span lang="en">Caffeine, C₈H₁₀N₄O₂ – my fuel</span></figcaption>
-                    </figure>
-                </div>
-                <div class="reveal" style="--d:.1s" id="term-wrap">
-                    <p class="no-js-note"><span lang="de">Das Terminal braucht JavaScript.</span><span lang="en">The terminal needs JavaScript.</span></p>
-                    <div class="terminal">
-                        <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>gast@bohdan: ~</span></div>
-                        <div class="terminal-out" id="term-out" role="log" aria-live="polite"></div>
-                        <form class="terminal-form" id="term-form" autocomplete="off">
-                            <label for="term-in">gast@bohdan<span>:~$</span></label>
-                            <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send">
-                        </form>
-                    </div>
-                    <div class="chips">
-                        <button type="button" data-cmd="help">help</button>
-                        <button type="button" data-cmd="whoami">whoami</button>
-                        <button type="button" data-cmd="plan">plan</button>
-                        <button type="button" data-cmd="projekte">projekte</button>
-                        <button type="button" data-cmd="lebenslauf">lebenslauf</button>
-                        <button type="button" data-cmd="subnet 192.168.10.0/26">subnet</button>
-                        <button type="button" data-cmd="sysinfo">sysinfo</button>
-                        <button type="button" data-cmd="coffee">coffee</button>
-                        <button type="button" data-cmd="ping hamburg">ping hamburg</button>
-                        <button type="button" data-cmd="hire bohdan">hire bohdan</button>
-                    </div>
-                    <p class="term-hint"><kbd>/</kbd> <span lang="de">springt ins Terminal · probieren Sie</span><span lang="en">jumps into the terminal · try</span> <code>ls</code>, <code>cd projekte</code>, <code>sha256sum lebenslauf.pdf</code></p>
-                </div>
-                <span class="f mono hide-sm" style="right:3%;top:5%;--dur:15s" aria-hidden="true"><span>1 + 1 = 10</span></span>
-                <span class="f mono hide-sm" style="left:2%;bottom:8%;--dur:21s;--del:-5s" aria-hidden="true"><span>while (true) { learn(); }</span></span>
             </section>
         </div>
-
-        <!-- ================= Contact ================= -->
-        <section class="contact" id="contacts" data-shape="ring" aria-labelledby="contact-title">
-            <div class="wrap">
-                <h2 id="contact-title" class="sheen reveal"><span lang="de">Lass uns reden.</span><span lang="en">Let's talk.</span></h2>
-                <div class="contact-lead reveal" style="--d:.08s">
-                <span class="avatar"><img src="img/avatar-240.webp" width="240" height="240" loading="lazy" alt="Bohdan, ganz ohne Studiolicht"><i aria-hidden="true"></i></span>
-                <p class="contact-intro">
-                    <span lang="de">Sie bieten eine Ausbildung, ein Praktikum oder einen Probetag an? Am besten erreichen Sie mich per E-Mail.</span>
-                    <span lang="en">Do you offer an apprenticeship, an internship or a trial day? Email is the best way to reach me.</span>
-                </p>
+        <section class="cta-strip" id="contacts" data-shape="ring" aria-labelledby="cta-title">
+            <div class="wrap cta-in">
+                <div>
+                    <h2 id="cta-title" class="cta-title"><span lang="de">Lassen Sie uns sprechen.</span><span lang="en">Let's talk.</span></h2>
+                    <p><span lang="de">Ausbildung, Praktikum oder Probetag? Am besten per E-Mail.</span><span lang="en">An apprenticeship, internship or trial day? Email works best.</span></p>
                 </div>
-                <div class="contact-orbs">
-                    <a class="orb-link reveal mail-link" style="--d:.12s" href="#contacts" data-u="krasokhade" data-d="gmail.com">
-                        <span class="orb"><span class="orb-ring" style="--spin:38s"></span>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg>
-                        </span>
-                        <span class="orb-text"><small>E-Mail</small><span class="value mail-text">krasokhade<span class="at"> (at) </span>gmail.com</span></span>
-                    </a>
-                    <a class="orb-link reveal" style="--d:.2s" href="https://www.linkedin.com/in/bohdan-krasokha" target="_blank" rel="noopener">
-                        <span class="orb"><span class="orb-ring" style="--spin:52s"></span>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10.5" r="2.3"/><path d="M5.6 16.5c.6-1.9 1.9-2.9 3.4-2.9s2.8 1 3.4 2.9M14.5 9.5h3.5M14.5 13h3.5"/></svg>
-                        </span>
-                        <span class="orb-text"><small>LinkedIn</small><span class="value">bohdan-krasokha</span></span>
-                    </a>
-                    <a class="orb-link reveal" style="--d:.28s" href="https://github.com/skv1ce" target="_blank" rel="noopener">
-                        <span class="orb"><span class="orb-ring" style="--spin:46s"></span>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5.5l-3 13"/></svg>
-                        </span>
-                        <span class="orb-text"><small>GitHub</small><span class="value">github.com/skv1ce</span></span>
-                    </a>
-                </div>
-                <div class="contact-actions reveal" style="--d:.34s">
-                    <button class="copy" type="button" id="copy-mail">
-                        <span class="copy-label"><span lang="de">E-Mail-Adresse kopieren</span><span lang="en">Copy email address</span></span>
-                        <span class="ok-label"><span lang="de">Kopiert ✓</span><span lang="en">Copied ✓</span></span>
-                    </button>
-                    <a class="copy" href="bohdan-krasokha.vcf" download>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="10" r="2.6"/><path d="M7.8 17c.7-2 2.3-3 4.2-3s3.5 1 4.2 3"/></svg>
-                        <span lang="de">Kontakt speichern</span><span lang="en">Save contact</span>
-                    </a>
-                    <a class="copy cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
-                        <span lang="de">Lebenslauf (PDF)</span><span lang="en">CV (PDF)</span>
-                    </a>
+                <div class="cta-actions">
+                    <a class="button shine fillable mail-link" href="kontakt.html" data-u="krasokhade" data-d="gmail.com"><span lang="de">E-Mail schreiben</span><span lang="en">Write an email</span></a>
+                    <a class="button button-ghost shine fillable" href="kontakt.html"><span lang="de">Alle Kontakte</span><span lang="en">All contacts</span></a>
+                    <a class="copy cv-link" href="Lebenslauf_Bohdan_Krasokha.pdf" data-en="CV_Bohdan_Krasokha_EN.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span lang="de">Lebenslauf (PDF)</span><span lang="en">CV (PDF)</span></a>
                 </div>
             </div>
         </section>
+
     </main>
 
     <footer>
         <div class="wrap">
             <span>© 2026 Bohdan Krasokha, Hamburg</span>
-            <span><span lang="de">Design und Inhalt von mir, Code zusammen mit Claude (KI) –</span><span lang="en">Design and content by me, code together with Claude (AI) –</span> <a href="https://github.com/skv1ce/cv-website" target="_blank" rel="noopener"><span lang="de">Quellcode auf GitHub</span><span lang="en">source on GitHub</span></a></span>
+            <span><a href="https://github.com/skv1ce/cv-website" target="_blank" rel="noopener"><span lang="de">Quellcode auf GitHub</span><span lang="en">source on GitHub</span></a></span>
         </div>
     </footer>
     <script src="js/main.js" defer></script>
