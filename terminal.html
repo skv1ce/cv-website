@@ -21,7 +21,7 @@
     <title>Fragen Sie mein Terminal – Bohdan Krasokha</title>
     <meta name="description" content="Ein interaktives Terminal: Fragen Sie Bohdan Krasokha per Befehl.">
     <meta name="author" content="Bohdan Krasokha">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#f5f5f3">
 
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Fragen Sie mein Terminal – Bohdan Krasokha">
@@ -82,7 +82,7 @@
     <header class="site-header" id="site-header">
         <div class="wrap topbar">
             <a class="brand" href="index.html">
-                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c13 0 22 9 22 20s-9 18-18 18-13-6-13-12 4-9 9-9 6 3 6 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c13 0 22 9 22 20s-9 18-18 18-13-6-13-12 4-9 9-9 6 3 6 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
                 Bohdan Krasokha
             </a>
             <div class="topbar-right">
@@ -94,7 +94,7 @@
                     <a href="terminal.html" aria-current="page">Terminal</a>
                     <a href="kontakt.html"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
                 </nav>
-                <button class="still-btn" type="button" id="still-btn" data-still aria-pressed="false">
+                <button class="still-btn" type="button" id="still-btn" data-still aria-pressed="false" title="Animationen anhalten · Pause animations">
                     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
                     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
                     <span class="sr"><span lang="de">Animationen anhalten</span><span lang="en">Pause animations</span></span>
@@ -105,7 +105,7 @@
                 </div>
                 <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="sheet">
                     <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
-                    <span class="sr"><span lang="de">Menü</span><span lang="en">Menu</span></span>
+                    <span class="menu-label"><span lang="de">Menü</span><span lang="en">Menu</span></span>
                 </button>
             </div>
         </div>
@@ -137,12 +137,11 @@
 
     <main id="inhalt" tabindex="-1">
         <header class="wrap page-head">
-            <nav class="crumbs" aria-label="Brotkrumen / Breadcrumb"><a href="index.html">Start</a><span aria-hidden="true">/</span><span aria-current="page">Terminal</span></nav>
+            
             <p class="page-no" aria-hidden="true">05 / 06</p>
             <h1 class="page-title" id="page-title"><span lang="de">Fragen Sie mein Terminal</span><span lang="en">Ask my terminal</span><svg class="pen-line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9 C40 2 70 13 110 7 S170 3 198 8"/></svg></h1>
             <p class="page-lead"><span lang="de">Ein kleines echtes Terminal: Fragen Sie mich per Befehl.</span><span lang="en">A small, real terminal: ask me by command.</span></p>
             <div class="page-meta">
-                <span class="read-time" data-read-time></span>
                 
                 
             </div>
@@ -182,14 +181,11 @@
                         <button type="button" data-cmd="lebenslauf">lebenslauf</button>
                         <button type="button" data-cmd="subnet 192.168.10.0/26">subnet</button>
                         <button type="button" data-cmd="sysinfo">sysinfo</button>
-                        <button type="button" data-cmd="coffee">coffee</button>
                         <button type="button" data-cmd="ping hamburg">ping hamburg</button>
                         <button type="button" data-cmd="hire bohdan">hire bohdan</button>
                     </div>
                     <p class="term-hint"><kbd>/</kbd> <span lang="de">springt ins Terminal · probieren Sie</span><span lang="en">jumps into the terminal · try</span> <code>ls</code>, <code>cd projekte</code>, <code>sha256sum lebenslauf.pdf</code></p>
                 </div>
-                <span class="f mono hide-sm" style="right:2%;bottom:3%;--dur:15s" aria-hidden="true"><span>1 + 1 = 10</span></span>
-                <span class="f mono hide-sm" style="left:2%;bottom:8%;--dur:21s;--del:-5s" aria-hidden="true"><span>while (true) { learn(); }</span></span>
             </section>
         </div>
         <nav class="wrap pager" aria-label="Weiterlesen / Keep reading">

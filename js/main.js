@@ -355,7 +355,7 @@ if (window.__still) document.documentElement.classList.add('still');
                 ctx.clearRect(0, 0, size, size);
                 // soft studio light behind the shoulders, so the dark shirt does not vanish in the black
                 var gl = ctx.createRadialGradient(C, OY + D * .45, 0, C, OY + D * .45, D * .62);
-                gl.addColorStop(0, 'rgba(255,255,255,.11)'); gl.addColorStop(.55, 'rgba(255,255,255,.04)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+                gl.addColorStop(0, 'rgba(17,17,19,.11)'); gl.addColorStop(.55, 'rgba(17,17,19,.04)'); gl.addColorStop(1, 'rgba(17,17,19,0)');
                 ctx.fillStyle = gl; ctx.fillRect(0, 0, size, size);
                 var breathe = 1 + Math.sin(t * .7) * .008 * (1 - assemble);
                 ctx.save();
@@ -380,7 +380,7 @@ if (window.__still) document.documentElement.classList.add('still');
                     if (!a.length) continue;
                     ctx.beginPath();
                     for (var j = 0; j < a.length; j += 3) ctx.rect(a[j] - a[j + 2] / 2, a[j + 1] - a[j + 2] / 2, a[j + 2], a[j + 2]);
-                    ctx.fillStyle = 'rgba(255,255,255,' + ((l + .5) / LEVELS).toFixed(3) + ')';
+                    ctx.fillStyle = 'rgba(17,17,19,' + ((l + .5) / LEVELS).toFixed(3) + ')';
                     ctx.fill();
                 }
             }
@@ -671,8 +671,8 @@ if (window.__still) document.documentElement.classList.add('still');
                     [T('Ihr System – bleibt in Ihrem Browser', 'Your system – stays in your browser'), 'dim'],
                     ['  sysinfo'],
                     [T('Wichtig', 'Important'), 'dim'],
-                    ['  hire bohdan · kontakt · coffee · clear · history'],
-                    [T('Tipp: Tab ergänzt, ↑ holt den letzten Befehl. Es gibt auch versteckte Befehle …', 'Tip: Tab completes, ↑ recalls. There are hidden commands, too …'), 'dim']
+                    ['  hire bohdan · kontakt · clear · history'],
+                    [T('Tipp: Tab ergänzt, ↑ holt den letzten Befehl.', 'Tip: Tab completes, ↑ recalls.'), 'dim']
                 ]);
             },
             whoami: function () {
@@ -733,18 +733,6 @@ if (window.__still) document.documentElement.classList.add('still');
                     mailLink
                 ]);
             },
-            coffee: function () {
-                printAll([
-                    ['      ( (', 'dim'],
-                    ['       ) )', 'dim'],
-                    ['    ........'],
-                    ['    |      |]'],
-                    ['    \\      /'],
-                    ['     `----\''],
-                    [T('Kaffee wird gebrüht … Fehler 418: Ich bin eine Teekanne.', 'Brewing coffee … Error 418: I\'m a teapot.'), 'hi'],
-                    [T('(Ein echter HTTP-Statuscode. Kein Witz. Okay, ein bisschen.)', '(A real HTTP status code. No joke. Well, a little.)'), 'dim']
-                ]);
-            },
             hire: function () {
                 progress(T('Bewerbung wird geladen', 'Loading application'), function () {
                     printAll([
@@ -769,7 +757,6 @@ if (window.__still) document.documentElement.classList.add('still');
                     }
                 }, 380);
             },
-            sudo: function () { line(T('Netter Versuch. Admin-Rechte gibt es erst in der Ausbildung.', 'Nice try. Admin rights come with the apprenticeship.')); },
             rm: function () { line(T('Nicht auf meinem Server. Backups sind wichtig – das lerne ich gerade.', 'Not on my server. Backups matter – that\'s what I\'m learning.')); },
             exit: function () { line(T('Es gibt keinen Ausgang. Nur den Kontakt-Button.', 'There is no exit. Only the contact button.')); },
             wetter: function () { line(T('Hamburg: Regen. Überraschung.', 'Hamburg: rain. Surprise.')); },
@@ -914,19 +901,7 @@ if (window.__still) document.documentElement.classList.add('still');
             },
             date: function () { line(new Date().toLocaleString(L() === 'en' ? 'en-GB' : 'de-DE') + T(' – ein guter Tag für eine Einladung.', ' – a good day for an invitation.')); },
 
-            // ---- hidden ----
-            sudo: function (arg) {
-                if (/^hire\s+bohdan/i.test(arg || '')) {
-                    printAll([
-                        [T('[sudo] Passwort für gast: ********', '[sudo] password for gast: ********'), 'dim'],
-                        [T('Zugriff gewährt. Root-Rechte gibt es bei mir übrigens erst nach der Probezeit.', 'Access granted. Root rights, by the way, only after probation.'), 'hi'],
-                        mailLink
-                    ]);
-                } else line(T('Netter Versuch. Admin-Rechte gibt es erst in der Ausbildung.', 'Nice try. Admin rights come with the apprenticeship.'));
-            },
-            vim: function () { line(T('Sie kommen hier nie wieder raus. Spaß: :q! – und weiter geht\'s.', 'You will never get out. Kidding: :q! – carry on.'), 'dim'); },
-            make: function (arg) { line(/sandwich/.test(arg || '') ? T('Mach es dir selbst.', 'Make it yourself.') : 'make: *** ' + T('Kein Ziel angegeben. Meins: Ausbildung 2027.', 'No target specified. Mine: apprenticeship 2027.'), 'dim'); },
-            konami: function () { document.dispatchEvent(new CustomEvent('konami')); }
+            sudo: function () { line(T('sudo: keine Berechtigung.', 'sudo: permission denied.'), 'dim'); }
         };
 
         commands.contact = commands.kontakt;
@@ -1062,7 +1037,7 @@ if (window.__still) document.documentElement.classList.add('still');
             g.scale(k, k);
             g.translate(-sq.cx, -sq.cy);
             g.lineWidth = 1 / k;
-            g.strokeStyle = 'rgba(255,255,255,.16)';
+            g.strokeStyle = 'rgba(17,17,19,.16)';
             sq.list.forEach(function (q) { g.strokeRect(q.x, q.y, q.s, q.s); });
 
             // Draw the spiral bit by bit, hold it, start again
@@ -1070,7 +1045,7 @@ if (window.__still) document.documentElement.classList.add('still');
             sq.list.forEach(function (q) { total += q.s; });
             var cycle = (t % 10) / 6;
             var p = Math.min(1, cycle) * total, fade = cycle > 1.45 ? Math.max(0, 1 - (cycle - 1.45) * 4) : 1;
-            g.strokeStyle = 'rgba(255,255,255,' + (.9 * fade).toFixed(3) + ')';
+            g.strokeStyle = 'rgba(17,17,19,' + (.9 * fade).toFixed(3) + ')';
             g.lineWidth = 1.6 / k;
             g.beginPath();
             var done = 0, end = null;
@@ -1084,7 +1059,7 @@ if (window.__still) document.documentElement.classList.add('still');
             }
             g.stroke();
             if (end) {
-                g.fillStyle = 'rgba(255,255,255,' + fade.toFixed(3) + ')';
+                g.fillStyle = 'rgba(17,17,19,' + fade.toFixed(3) + ')';
                 g.beginPath(); g.arc(end[0], end[1], 2.6 / k, 0, Math.PI * 2); g.fill();
             }
             g.restore();
@@ -1115,10 +1090,10 @@ if (window.__still) document.documentElement.classList.add('still');
             te.forEach(function (e) {
                 var A = p[e[0]], B = p[e[1]];
                 var depth = ((A[2] + B[2]) / 2 + 1.2) / 2.4;
-                g.strokeStyle = 'rgba(255,255,255,' + (.15 + Math.max(0, Math.min(1, depth)) * .55).toFixed(3) + ')';
+                g.strokeStyle = 'rgba(17,17,19,' + (.15 + Math.max(0, Math.min(1, depth)) * .55).toFixed(3) + ')';
                 g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke();
             });
-            g.fillStyle = '#fff';
+            g.fillStyle = '#111113';
             p.forEach(function (q) { g.beginPath(); g.arc(q[0], q[1], 1.8, 0, Math.PI * 2); g.fill(); });
         }
 
@@ -1147,7 +1122,7 @@ if (window.__still) document.documentElement.classList.add('still');
             bonds.forEach(function (b) {
                 var A = p[b[0]], B = p[b[1]];
                 var al = .25 + ((A[2] + B[2]) / 2 + 2.5) / 5 * .5;
-                g.strokeStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')';
+                g.strokeStyle = 'rgba(17,17,19,' + al.toFixed(3) + ')';
                 g.lineWidth = 1.1;
                 g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke();
                 if (doubles[b[0] + '-' + b[1]]) {
@@ -1159,8 +1134,8 @@ if (window.__still) document.documentElement.classList.add('still');
             p.slice().sort(function (a, b) { return a[2] - b[2]; }).forEach(function (q) {
                 var r = q[3] === 'O' ? 4.6 : q[3] === 'N' ? 4 : 2.8;
                 var al = .45 + (q[2] + 2.5) / 5 * .55;
-                g.fillStyle = q[3] === 'C' ? 'rgba(255,255,255,' + al.toFixed(3) + ')' : '#000';
-                g.strokeStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')';
+                g.fillStyle = q[3] === 'C' ? 'rgba(17,17,19,' + al.toFixed(3) + ')' : '#f5f5f3';
+                g.strokeStyle = 'rgba(17,17,19,' + al.toFixed(3) + ')';
                 g.lineWidth = 1.3;
                 g.beginPath(); g.arc(q[0], q[1], r, 0, Math.PI * 2); g.fill(); g.stroke();
             });
@@ -1196,22 +1171,22 @@ if (window.__still) document.documentElement.classList.add('still');
             // solder balls (under the board), dimmer
             balls.forEach(function (b) {
                 var p = P(b[0], b[1], b[2]);
-                g.fillStyle = 'rgba(255,255,255,' + (.25 + (p[2] + 1) * .18).toFixed(3) + ')';
+                g.fillStyle = 'rgba(17,17,19,' + (.25 + (p[2] + 1) * .18).toFixed(3) + ')';
                 g.beginPath(); g.arc(p[0], p[1], 1.5, 0, Math.PI * 2); g.fill();
             });
             // board: bottom and top outline with corner edges
             var B = 1, zt = 0, zb = -.08;
             var top = [P(-B, -B, zt), P(B, -B, zt), P(B, B, zt), P(-B, B, zt)];
             var bot = [P(-B, -B, zb), P(B, -B, zb), P(B, B, zb), P(-B, B, zb)];
-            quad(bot, 'rgba(255,255,255,.25)');
-            for (var i = 0; i < 4; i++) { g.beginPath(); g.moveTo(top[i][0], top[i][1]); g.lineTo(bot[i][0], bot[i][1]); g.strokeStyle = 'rgba(255,255,255,.3)'; g.stroke(); }
-            quad(top, 'rgba(255,255,255,.6)', 'rgba(10,10,12,.9)');
+            quad(bot, 'rgba(17,17,19,.25)');
+            for (var i = 0; i < 4; i++) { g.beginPath(); g.moveTo(top[i][0], top[i][1]); g.lineTo(bot[i][0], bot[i][1]); g.strokeStyle = 'rgba(17,17,19,.3)'; g.stroke(); }
+            quad(top, 'rgba(17,17,19,.6)', 'rgba(250,250,248,.9)');
             // marker dot in one corner
             var m = P(-.86, -.86, zt);
-            g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(m[0], m[1], 1.6, 0, Math.PI * 2); g.fill();
+            g.fillStyle = 'rgba(17,17,19,.7)'; g.beginPath(); g.arc(m[0], m[1], 1.6, 0, Math.PI * 2); g.fill();
             // small capacitors on the board
             caps.forEach(function (c) {
-                quad([P(c[0] - .04, c[1] - .025, .02), P(c[0] + .04, c[1] - .025, .02), P(c[0] + .04, c[1] + .025, .02), P(c[0] - .04, c[1] + .025, .02)], 'rgba(255,255,255,.55)');
+                quad([P(c[0] - .04, c[1] - .025, .02), P(c[0] + .04, c[1] - .025, .02), P(c[0] + .04, c[1] + .025, .02), P(c[0] - .04, c[1] + .025, .02)], 'rgba(17,17,19,.55)');
             });
             // the die: a raised, shiny block
             var D = .52, dz = .14;
@@ -1219,14 +1194,14 @@ if (window.__still) document.documentElement.classList.add('still');
             var db = [P(-D, -D, zt), P(D, -D, zt), P(D, D, zt), P(-D, D, zt)];
             for (i = 0; i < 4; i++) {
                 var j = (i + 1) % 4;
-                quad([db[i], db[j], dt[j], dt[i]], 'rgba(255,255,255,.35)', 'rgba(22,22,26,.95)');
+                quad([db[i], db[j], dt[j], dt[i]], 'rgba(17,17,19,.35)', 'rgba(238,238,235,.95)');
             }
             var shine = (Math.sin(t * .6) + 1) / 2;
             var grad = g.createLinearGradient(dt[0][0], dt[0][1], dt[2][0], dt[2][1]);
-            grad.addColorStop(0, 'rgba(255,255,255,.05)');
-            grad.addColorStop(Math.max(.01, Math.min(.99, shine)), 'rgba(255,255,255,.32)');
-            grad.addColorStop(1, 'rgba(255,255,255,.04)');
-            quad(dt, 'rgba(255,255,255,.9)', grad);
+            grad.addColorStop(0, 'rgba(17,17,19,.05)');
+            grad.addColorStop(Math.max(.01, Math.min(.99, shine)), 'rgba(17,17,19,.32)');
+            grad.addColorStop(1, 'rgba(17,17,19,.04)');
+            quad(dt, 'rgba(17,17,19,.9)', grad);
         }
 
         var draw = { golden: golden, tesseract: tesseract, caffeine: caffeine, chip: chip };
@@ -1275,6 +1250,8 @@ if (window.__still) document.documentElement.classList.add('still');
      */
     (function () {
         var canvas = document.getElementById('field');
+        if (!canvas) return;
+        if (document.body.dataset.page !== 'home') { canvas.style.display = 'none'; return; }   // calm: background particles only on the start page
         var ctx = canvas.getContext('2d');
         var pace = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? .55 : 1;
         var LEVELS = 16, GOLD = Math.PI * (3 - Math.sqrt(5));
@@ -1485,7 +1462,7 @@ if (window.__still) document.documentElement.classList.add('still');
             for (l = 1; l < LEVELS; l++) {
                 ctx.beginPath();
                 for (i = 0; i < n; i++) if (LV[i] === l) { var z = 1.1 + S[i] * 1.1; ctx.rect(PX[i] - z / 2, PY[i] - z / 2, z, z); }
-                ctx.fillStyle = 'rgba(255,255,255,' + ((l + .5) / LEVELS).toFixed(3) + ')';
+                ctx.fillStyle = 'rgba(17,17,19,' + ((l + .5) / LEVELS).toFixed(3) + ')';
                 ctx.fill();
             }
         }
@@ -1503,10 +1480,10 @@ if (window.__still) document.documentElement.classList.add('still');
             ctx.lineWidth = .6;
             for (var i = 0; i < near.length; i += 3) {
                 var a = (1 - near[i + 2] / LINK) * .32;
-                ctx.strokeStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
+                ctx.strokeStyle = 'rgba(17,17,19,' + a.toFixed(3) + ')';
                 ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(near[i], near[i + 1]); ctx.stroke();
             }
-            ctx.fillStyle = 'rgba(255,255,255,.85)';
+            ctx.fillStyle = 'rgba(17,17,19,.85)';
             ctx.fillRect(mx - 1.5, my - 1.5, 3, 3);
         }
         window.addEventListener('supernova', function () {
@@ -1573,9 +1550,7 @@ if (window.__still) document.documentElement.classList.add('still');
 
 /* ==========================================================
    Little extras for curious people
-   - a greeting in the developer console, with hire()
    - "/" jumps into the terminal, "?" shows the shortcuts
-   - the Konami code (↑ ↑ ↓ ↓ ← → ← → B A)
    - the CV link follows the language
    - section headings "decode" themselves when they appear
    - buttons lean towards the pointer, cards light up under it
@@ -1584,18 +1559,8 @@ if (window.__still) document.documentElement.classList.add('still');
     (function () {
         var de = function () { return document.documentElement.lang !== 'en'; };
 
-        // ---- Developer console ----
-        try {
-            console.log('%c\n     .-""""-.\n   .\'  .--.  \'.\n  /   /  _ \\   \\\n |   |  (_) |   |\n  \\   \'.__.\'   /\n   \'.        .\'\n     \'-....-\'\n', 'color:#fff;font-family:monospace');
-            console.log('%cHallo! Sie haben die Konsole geöffnet – dann sprechen wir dieselbe Sprache.', 'font:600 14px system-ui;color:#fff;background:#000;padding:6px 10px;border-radius:6px');
-            console.log('%cTippen Sie  hire()  und drücken Sie Enter.   ·   Type  hire()  and press Enter.\nLebenslauf im Terminal:  curl ' + location.origin + location.pathname.replace(/[^/]*$/, '') + 'lebenslauf.txt', 'font:12px monospace;color:#aaa');
-        } catch (e) {}
-        window.hire = function () {
-            var c = document.getElementById('contacts');
-            if (c) { var a = document.createElement('a'); a.href = '#contacts'; document.body.appendChild(a); a.click(); a.remove(); }
-            else location.href = 'kontakt.html';
-            return de() ? '✓ Gute Entscheidung. Kontakt ist schon offen – ich freue mich auf Ihre Nachricht!' : '✓ Good call. Contact is open – looking forward to your message!';
-        };
+        // ---- Developer console: one plain line ----
+        try { console.log('Bohdan Krasokha – Quellcode: https://github.com/skv1ce/cv-website'); } catch (e) {}
 
         // ---- Toast ----
         var toast = document.createElement('div');
@@ -1608,11 +1573,8 @@ if (window.__still) document.documentElement.classList.add('still');
         }
 
         // ---- Keyboard ----
-        var seq = [], code = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
         document.addEventListener('keydown', function (e) {
             var tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
-            seq.push((e.key || '').toLowerCase()); if (seq.length > code.length) seq.shift();
-            if (seq.join() === code.join()) { seq = []; document.dispatchEvent(new CustomEvent('konami')); return; }
             if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
             if (e.key === '/') {
                 e.preventDefault();
@@ -1621,18 +1583,10 @@ if (window.__still) document.documentElement.classList.add('still');
                 if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 setTimeout(function () { input.focus({ preventScroll: true }); }, 450);
             } else if (e.key === '?') {
-                say(de() ? '<b>Tastenkürzel</b><br><kbd>/</kbd> Terminal · <kbd>?</kbd> diese Hilfe · <kbd>Esc</kbd> Menü zu<br><span>Und es gibt einen Klassiker aus den 80ern …</span>'
-                         : '<b>Shortcuts</b><br><kbd>/</kbd> terminal · <kbd>?</kbd> this help · <kbd>Esc</kbd> close menu<br><span>And there is a classic from the 80s …</span>', 5000);
+                say(de() ? '<b>Tastenkürzel</b><br><kbd>/</kbd> Terminal · <kbd>?</kbd> diese Hilfe · <kbd>Esc</kbd> Menü zu'
+                         : '<b>Shortcuts</b><br><kbd>/</kbd> terminal · <kbd>?</kbd> this help · <kbd>Esc</kbd> close menu', 5000);
             }
         });
-        document.addEventListener('konami', function () {
-            document.documentElement.classList.add('supernova');
-            window.dispatchEvent(new CustomEvent('supernova'));
-            setTimeout(function () { document.documentElement.classList.remove('supernova'); }, 2600);
-            say(de() ? '<b>★ Erfolg freigeschaltet: Konami-Code</b><br><span>Sie sind definitiv aus der IT. Wir sollten reden.</span>'
-                     : '<b>★ Achievement unlocked: Konami code</b><br><span>You are definitely in IT. We should talk.</span>', 4500);
-        });
-
         // ---- CV link follows the language ----
         function cvLinks() {
             document.querySelectorAll('.cv-link').forEach(function (a) {

@@ -52,8 +52,7 @@ manifest.webmanifest, sw.js      App-Installation und Offline-Modus
 
 - Terminal: `subnet 192.168.10.0/26` (echter Subnetz-Rechner), `sysinfo`, `ls`, `cat lebenslauf.txt`, `cd projekte`, `sha256sum lebenslauf.pdf`
 - Lebenslauf direkt im Terminal: `curl https://skv1ce.github.io/cv-website/lebenslauf.txt`
-- Browser-Konsole (F12): `hire()`
-- Tastatur: `/` springt ins Terminal, `?` zeigt die Kürzel – und ein Klassiker aus den 80ern
+- Tastatur: `/` springt ins Terminal, `?` zeigt die Kürzel
 
 ## Technik
 

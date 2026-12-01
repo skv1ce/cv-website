@@ -132,7 +132,7 @@
         function draw(prog) {
             ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
             var s = R * .3, ox = CX + R * .25 - 9.2 * s, oy = CY - 5.6 * s;
-            ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.3)';
+            ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(17,17,19,.3)';
             Q.forEach(function (q, i) {
                 var pp = clamp(prog * 6 - i, 0, 1); if (pp <= 0) return;
                 // each square is drawn as one pen stroke around its edge
@@ -159,9 +159,8 @@
             if (!visible || window.__still) { running = false; draw(1); return; }
             var p = (now - t0) / 4200, e = p >= 1 ? 1 : 1 - Math.pow(1 - p, 2.2);
             // after drawing: every 7 s one spark runs along the line (1.6 s), otherwise nothing moves
-            var after = (now - t0) / 1000 - 4.6; glint = after > 0 ? (after % 7) / 1.6 : 0;
             draw(e);
-            requestAnimationFrame(frame);
+            if (p < 1) requestAnimationFrame(frame); else running = false;   // drawn once, then it stays still
         }
         function play() { size(); if (still()) { draw(1); return; } t0 = performance.now(); if (!running) { running = true; requestAnimationFrame(frame); } }
         wrap.classList.add('compiled');
@@ -194,7 +193,7 @@
         function pt(s) { return [W * .1 + Math.sin(s * TAU * 1.5) * W * .055, H * .06 + s * H * .88]; }
         function draw() {
             ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
-            ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.2; ctx.beginPath();
+            ctx.strokeStyle = 'rgba(17,17,19,.7)'; ctx.lineWidth = 1.2; ctx.beginPath();
             var N = 160, upto = Math.floor(N * prog);
             for (var i = 0; i <= upto; i++) { var p = pt(i / N); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
             ctx.stroke();
@@ -203,12 +202,12 @@
                 var s = (k + .5) / 4; if (prog < s) return;
                 var p = pt(s), on = k === active, a = clamp((prog - s) * 6, 0, 1);
                 ctx.globalAlpha = a;
-                ctx.lineWidth = on ? 1.6 : 1.1; ctx.strokeStyle = on ? ACC : 'rgba(255,255,255,.55)';
-                ctx.fillStyle = on ? ACC : '#000';
+                ctx.lineWidth = on ? 1.6 : 1.1; ctx.strokeStyle = on ? ACC : 'rgba(17,17,19,.55)';
+                ctx.fillStyle = on ? ACC : '#f5f5f3';
                 ctx.beginPath(); ctx.arc(p[0], p[1], on ? 6.5 : 5, 0, TAU); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = on ? '#fff' : '#a9a9af'; ctx.font = (on ? '600 ' : '500 ') + '15px Geist, system-ui, sans-serif';
+                ctx.fillStyle = on ? '#111113' : '#5c5c63'; ctx.font = (on ? '600 ' : '500 ') + '15px Geist, system-ui, sans-serif';
                 ctx.fillText(de() ? l[0] : l[1], p[0] + 20, p[1] - 8);
-                ctx.fillStyle = on ? (ACC) : '#8e8e93'; ctx.font = '11px "Geist Mono", ui-monospace, monospace';
+                ctx.fillStyle = on ? (ACC) : '#6e6e73'; ctx.font = '11px "Geist Mono", ui-monospace, monospace';
                 ctx.fillText('0' + (k + 1) + ' · ' + (de() ? l[2] : l[3]), p[0] + 20, p[1] + 10);
             });
             ctx.globalAlpha = 1;
@@ -255,20 +254,20 @@
             for (var k = 4; k >= 0; k--) {
                 var z = (4 - k) * gap;
                 quad([iso(-.5, -.5, z), iso(.5, -.5, z), iso(.5, .5, z), iso(-.5, .5, z)]);
-                ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(12,12,14,.94)'; ctx.fill();
-                ctx.strokeStyle = k === 2 || k === 3 ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.5)'; ctx.lineWidth = 1; ctx.stroke();
+                ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.fill();
+                ctx.strokeStyle = k === 2 || k === 3 ? 'rgba(17,17,19,.9)' : 'rgba(17,17,19,.5)'; ctx.lineWidth = 1; ctx.stroke();
                 if (k === 2) {   // mainboard: CPU and GPU, where the new paste went (gold), small chips around them (putty)
                     [[-.16, -.1, .085], [.17, .06, .095]].forEach(function (c) { quad([iso(c[0] - c[2], c[1] - c[2], z), iso(c[0] + c[2], c[1] - c[2], z), iso(c[0] + c[2], c[1] + c[2], z), iso(c[0] - c[2], c[1] + c[2], z)]); ctx.fillStyle = ACC; ctx.globalAlpha = .9; ctx.fill(); });
-                    ctx.globalAlpha = .6; ctx.fillStyle = '#fff';
+                    ctx.globalAlpha = .6; ctx.fillStyle = '#111113';
                     [[.17, -.2], [.32, .06], [.17, .28], [.02, .06], [-.34, -.1], [-.16, .14]].forEach(function (c) { var p = iso(c[0], c[1], z); ctx.fillRect(p[0] - 3, p[1] - 1.5, 6, 3); });
                 }
                 if (k === 3) {   // cooler: two fans and the heat pipe
-                    ctx.globalAlpha = .85; ctx.strokeStyle = '#fff';
+                    ctx.globalAlpha = .85; ctx.strokeStyle = '#111113';
                     [-.24, .24].forEach(function (a, j) { var p = iso(a, .14, z); ctx.beginPath(); ctx.ellipse(p[0], p[1], W * .075, W * .032, 0, 0, TAU); ctx.stroke(); var ang = t * (still() ? 0 : 5) + j; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + Math.cos(ang) * W * .065, p[1] + Math.sin(ang) * W * .027); ctx.stroke(); });
                     var h1 = iso(-.3, -.22, z), h2 = iso(.3, -.22, z); ctx.globalAlpha = .7; ctx.strokeStyle = ACC; ctx.beginPath(); ctx.moveTo(h1[0], h1[1]); ctx.lineTo(h2[0], h2[1]); ctx.stroke();
                 }
-                if (k === 1) { ctx.globalAlpha = .45; ctx.fillStyle = '#fff'; for (var i = 0; i < 6; i++) for (var j = 0; j < 3; j++) { var p = iso(-.4 + i * .15, -.28 + j * .2, z); ctx.fillRect(p[0] - 3, p[1] - 1, 6, 2); } }
-                var lp = iso(.5, -.5, z); ctx.globalAlpha = .25 + open * .75; ctx.fillStyle = k === 2 ? ACC : '#a9a9af';
+                if (k === 1) { ctx.globalAlpha = .45; ctx.fillStyle = '#111113'; for (var i = 0; i < 6; i++) for (var j = 0; j < 3; j++) { var p = iso(-.4 + i * .15, -.28 + j * .2, z); ctx.fillRect(p[0] - 3, p[1] - 1, 6, 2); } }
+                var lp = iso(.5, -.5, z); ctx.globalAlpha = .25 + open * .75; ctx.fillStyle = k === 2 ? ACC : '#5c5c63';
                 ctx.fillText(de() ? L[k][0] : L[k][1], lp[0] + 10, lp[1]);
             }
             ctx.globalAlpha = 1;
