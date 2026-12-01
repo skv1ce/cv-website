@@ -1492,7 +1492,7 @@ footer a { display: inline-block; padding-block: .3rem; }
 /* =========================================================
    Light edition – things that must stay dark, and reading fixes
    ========================================================= */
-html { color-scheme: light; background: var(--paper); }
+html { color-scheme: only light; background: var(--paper); }
 body { background: var(--paper); color: var(--ink); }
 
 /* The terminal stays a dark window, like a real one on a light desktop */
