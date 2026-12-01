@@ -139,13 +139,14 @@
         <header class="wrap page-head">
             <nav class="crumbs" aria-label="Brotkrumen / Breadcrumb"><a href="index.html">Start</a><span aria-hidden="true">/</span><a href="projekte.html"><span lang="de">Projekte</span><span lang="en">Projects</span></a><span aria-hidden="true">/</span><span aria-current="page"><span lang="de">Laptop-Wartung: MSI GE75 Raider</span><span lang="en">Laptop service: MSI GE75 Raider</span></span></nav>
             <p class="page-no" aria-hidden="true"><span lang="de">Hardware · Wartung · Diagnose</span><span lang="en">Hardware · maintenance · diagnostics</span></p>
-            <h1 class="page-title" id="page-title" style="view-transition-name:pj-laptop-title"><span lang="de">Laptop-Wartung: MSI GE75 Raider</span><span lang="en">Laptop service: MSI GE75 Raider</span></h1>
+            <h1 class="page-title" id="page-title" style="view-transition-name:pj-laptop-title"><span lang="de">Laptop-Wartung: MSI GE75 Raider</span><span lang="en">Laptop service: MSI GE75 Raider</span><svg class="pen-line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9 C40 2 70 13 110 7 S170 3 198 8"/></svg></h1>
             <p class="page-lead"><span lang="de">Heiß und laut nach sechs Jahren – also habe ich ihn selbst aufgeschraubt.</span><span lang="en">Hot and loud after six years – so I opened it up myself.</span></p>
             <div class="page-meta">
                 <span class="read-time" data-read-time></span>
                 <button class="skim-btn" type="button" aria-pressed="false" aria-keyshortcuts="K">
-                    <span class="skim-dot" aria-hidden="true"></span><span lang="de">Nur das Wichtigste</span><span lang="en">Key points only</span><kbd>K</kbd>
+                    <svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span lang="de">Nur das Wichtigste</span><span lang="en">Key points only</span><kbd>K</kbd>
                 </button>
+                
             </div>
         </header>
 
@@ -160,6 +161,10 @@
                     <li><span lang="de">Danach: Akku geprüft (68 %), Ersatzlüfter bestimmt, Prozessortakt untersucht</span><span lang="en">Then: battery checked (68%), replacement fans identified, CPU clock examined</span></li>
                 </ul>
             </aside>
+                    <figure class="exp">
+                        <canvas id="exploded" role="img" aria-label="Explosionszeichnung des Laptops: Deckel, Tastatur, Mainboard, Kühler, Boden"></canvas>
+                        <figcaption><span lang="de">Explosionszeichnung: die Schichten, die ich geöffnet habe. Gold = neue Wärmeleitpaste auf CPU und GPU.</span><span lang="en">Exploded view: the layers I opened. Gold = new thermal paste on CPU and GPU.</span></figcaption>
+                    </figure>
                     <nav class="more" aria-label="Weitere Projekte / More projects"><p class="tldr-k"><span lang="de">Weitere Projekte</span><span lang="en">More projects</span></p><a href="projekt-wallpaper.html" class="more-pj"><small><span lang="de">Design · Python</span><span lang="en">Design · Python</span></small><b><span lang="de">Wallpaper-Serie „Mein Stil“</span><span lang="en">Wallpaper series “My style”</span></b></a><a href="projekt-bankai.html" class="more-pj"><small><span lang="de">Web-App · Planung</span><span lang="en">Web app · planning</span></small><b>Projekt Bankai</b></a></nav>
                 </div>
                 <div class="pj-main">
@@ -248,5 +253,6 @@
         </div>
     </footer>
     <script src="js/main.js" defer></script>
+    <script src="js/figures.js" defer></script>
 </body>
 </html>

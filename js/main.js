@@ -1738,6 +1738,7 @@ if (window.__still) document.documentElement.classList.add('still');
             window.__still = on; root.classList.toggle('still', on);
             still.forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
             try { localStorage.setItem('site-still', on ? '1' : '0'); } catch (e) {}
+            document.dispatchEvent(new CustomEvent('stillchange'));
         }
         still.forEach(function (b) {
             b.setAttribute('aria-pressed', window.__still ? 'true' : 'false');

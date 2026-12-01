@@ -11,7 +11,9 @@ Meine persönliche Bewerbungs-Website für eine Ausbildung zum **Fachinformatike
 - Projekte: Laptop-Wartung mit Vorher/Nachher-Slider, Wallpaper-Design, eigene Lern-App
 - Interaktives Terminal (`help`, `projekte`, `ping hamburg` …)
 - Lebenslauf als PDF zum Herunterladen (öffentliche Version ohne Adresse und Telefonnummer)
-- Profilfoto, dessen Rand in Partikel zerfällt – unter der Maus setzt es sich zusammen und wird farbig
+- Profilfoto mit goldener Spirale und Fibonacci-Quadraten, die wie mit dem Stift gezeichnet werden (Klick aufs Foto: noch einmal)
+- Zeichnungen, die den Inhalt erklären: Lebensweg als Zeitlinie (folgt dem Lesen), Explosionszeichnung des Laptops, Kodex-Skizzen bei den Kenntnissen, Plan-Schritte als DNA-Strang, gesehene Seiten als Sternbild
+- Eine Akzentfarbe (Gold), sonst Schwarz, Weiß und Grau; keine Töne
 - Mehrere Seiten statt einer langen: Start mit „Auf einen Blick“, eigene Seiten für Über mich, Plan, Kenntnisse, Projekte, Terminal und Kontakt
 - Jede Seite: Brotkrumen, „Kurz gesagt“, Lesezeit, „Weiter“-Karten; Modus „Nur das Wichtigste“ (Taste K)
 - Weiche Übergänge zwischen den Seiten (View Transitions) und sofortiges Öffnen beim Zeigen auf einen Link (Speculation Rules)
@@ -35,7 +37,8 @@ projekt-laptop.html, projekt-wallpaper.html, projekt-bankai.html   Projektseiten
 sitemap.xml, robots.txt     für Suchmaschinen
 404.html                    Seite für falsche Adressen
 css/style.css               Gestaltung
-js/main.js                  Sprache, Terminal, Slider, Partikel-Animationen
+js/main.js                  Sprache, Terminal, Slider, Partikel im Hintergrund, Seitenfunktionen
+js/figures.js               Zeichnungen: Spirale, Zeitlinie, Explosionszeichnung, DNA, Sternbild
 fonts/                      Geist, Geist Mono, Instrument Serif (SIL Open Font License)
 img/                        Profilfoto, Vorschaubild (og.png), Projektfotos (WebP)
 Lebenslauf_Bohdan_Krasokha.pdf   Lebenslauf DE (öffentliche Version)
@@ -61,6 +64,11 @@ HTML, CSS, JavaScript – ohne Bibliotheken.
 Repository klonen und im Ordner einen kleinen Webserver starten, z. B. `python -m http.server`, dann http://localhost:8000 öffnen.
 (Direktes Öffnen von `index.html` funktioniert auch, nur lädt der Browser die Schriften dann nicht.)
 
+
+## Rechte
+
+© 2026 Bohdan Krasokha. Texte, Fotos, Lebenslauf und Design: alle Rechte vorbehalten – bitte nicht ohne Erlaubnis verwenden.
+Schriften: Geist und Instrument Serif unter der SIL Open Font License (siehe `fonts/`).
 
 ## Status
 

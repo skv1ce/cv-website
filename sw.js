@@ -4,9 +4,9 @@
  * immediately when online; without internet the last seen version still works.
  * Only this site's own files are cached – nothing from anywhere else.
  */
-const CACHE = 'bk-cv-2026-12-01-mp';
+const CACHE = 'bk-cv-2026-12-01-v3';
 const CORE = [
-    './', './index.html', './ueber-mich.html', './plan.html', './kenntnisse.html', './projekte.html', './terminal.html', './kontakt.html', './projekt-laptop.html', './projekt-wallpaper.html', './projekt-bankai.html', './404.html', './css/style.css', './js/main.js', './manifest.webmanifest',
+    './', './index.html', './ueber-mich.html', './plan.html', './kenntnisse.html', './projekte.html', './terminal.html', './kontakt.html', './projekt-laptop.html', './projekt-wallpaper.html', './projekt-bankai.html', './404.html', './css/style.css', './js/main.js', './js/figures.js', './manifest.webmanifest',
     './img/portrait-720.webp', './img/portrait-400.webp', './img/avatar-240.webp',
     './fonts/geist-latin-wght-normal.woff2', './fonts/geist-mono-latin-400-normal.woff2',
     './fonts/geist-mono-latin-500-normal.woff2', './fonts/instrument-serif-latin-400-italic.woff2',

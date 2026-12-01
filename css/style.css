@@ -1359,3 +1359,114 @@ body.skim .tldr { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); }
     .pcard .row { padding-top: .45rem; }
     .seen-tag { top: auto; bottom: .45rem; left: .45rem; right: auto; padding: .1rem .4rem; font-size: .62rem; }
 }
+
+/* =========================================================
+   Lab layer – ideas from the Helix lab, used where they help:
+   accent colour, pen-drawn golden spiral, key points in frames, pen time line,
+   exploded laptop view, Codex plates, DNA steps, constellation, pen underline
+   ========================================================= */
+:root { --accent: #d4a843; --accent-soft: rgba(212, 168, 67, .16); }
+:root[data-accent="mono"] { --accent: #ffffff; --accent-soft: rgba(255, 255, 255, .13); }
+:root[data-accent="red"] { --accent: #e0262f; --accent-soft: rgba(224, 38, 47, .2); }
+::selection { background: var(--accent); color: #000; }
+.dot-now, .live i { background: var(--accent); }
+.progress { background: linear-gradient(90deg, rgba(255,255,255,.15), var(--accent)); }
+.topbar nav a[aria-current] { text-decoration-color: var(--accent); }
+.sheet-nav a[aria-current] small { background: var(--accent); }
+.tldr li::before { background: var(--accent); }
+
+/* Hero (A5): a golden spiral with Fibonacci squares, drawn by pen around the photo */
+.core .orbits, .core .chip, .core .f-b { display: none; }
+.compile-fx { position: absolute; left: -22%; top: -14%; width: 136%; height: 128%; z-index: 1; pointer-events: none; }
+.portrait-wrap { z-index: 2; cursor: pointer; animation: none !important; }
+.portrait-wrap::before { display: none; }
+.portrait { transition: opacity .9s ease, scale 1.2s var(--ease); }
+.portrait-wrap::after { inset: -5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+.core .live { animation-delay: .15s; bottom: 11%; }
+.js .core { animation: none; opacity: 1; }   /* sharp from the first frame: the particles do the entrance */
+.core .f-a { left: -6%; top: 4%; }
+
+/* Skills: Codex plates drawn by pen when the card appears */
+.card .plate { position: absolute; top: 1rem; right: 1rem; width: 3.4rem; height: 3.4rem; overflow: visible; pointer-events: none; }
+.card h2 { padding-right: 3.6rem; }
+.plate * { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.plate .acc { stroke: var(--accent); stroke-width: 1.4; }
+.card.in .plate * { animation: ink 2.4s var(--ease) forwards; }
+.card.in .plate :nth-child(2) { animation-delay: .25s; } .card.in .plate :nth-child(3) { animation-delay: .5s; }
+.card.in .plate :nth-child(4) { animation-delay: .75s; } .card.in .plate :nth-child(5) { animation-delay: 1s; }
+html:not(.js) .plate *, html.still .plate * { stroke-dashoffset: 0; }
+@keyframes ink { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .plate * { stroke-dashoffset: 0; animation: none !important; }
+    .pen-line { animation: none; clip-path: none; }
+}
+
+/* Key points only (B3): the text steps back, key phrases stand in thin white frames */
+.skim-btn .eye { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.skim-btn .skim-dot { display: none; }
+body.skim .section-body p, body.skim .project-body p, body.skim .project-body li { color: rgba(209, 209, 214, .2); }
+body.skim mark.k { color: var(--white); background: #000; box-shadow: 0 0 0 1px var(--white); border-radius: 2px; }
+body.skim mark.k strong { color: var(--white); }
+body.skim .tldr { box-shadow: inset 0 0 0 1px var(--white); }
+#field { transition: opacity .6s ease; }
+body.skim #field { opacity: .3; }
+main img { transition: filter .6s ease; }
+body.skim main img { filter: grayscale(1) brightness(.5); }
+
+/* About (C5): time line drawn by pen */
+.tl { margin-top: 1.4rem; }
+.tl canvas { display: block; width: 100%; height: 19rem; cursor: pointer; }
+.tl-cap { margin: .4rem 0 0; font-family: var(--mono); font-size: .68rem; color: var(--soft); }
+.side .tl + .fig { display: none; }
+#story .side { position: sticky; top: 5.5rem; align-self: start; }
+@media (max-width: 860px) { .tl { display: none; } #story .side { position: static; } }
+
+/* Laptop (D3): exploded view */
+.exp { margin: 0; }
+.exp canvas { display: block; width: 100%; aspect-ratio: 1 / 1.02; border-radius: var(--radius); background: #050506; box-shadow: inset 0 0 0 1px var(--line); }
+.exp figcaption { margin-top: .65rem; font-size: .82rem; line-height: 1.45; color: var(--soft); }
+@media (max-width: 860px) { .exp { max-width: 24rem; } }
+
+/* Plan (F2): the steps as a DNA strand */
+.sync { display: inline-flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.sync b { color: var(--white); font-weight: 500; }
+.sync i { display: block; }
+.sync .dna { display: block; width: 13rem; height: auto; overflow: visible; }
+.dna polyline { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1; }
+.dna line { stroke: rgba(255,255,255,.16); stroke-width: 1; }
+.dna circle { fill: #050506; stroke: rgba(255,255,255,.45); stroke-width: 1; }
+.dna .d line, .dna .n line { stroke: var(--accent); }
+.dna .d circle { fill: var(--accent); stroke: var(--accent); }
+.dna .n circle { stroke: var(--accent); }
+
+/* Start (G5): pages seen as a constellation */
+.seen-meter { display: flex; align-items: center; gap: .9rem; }
+.stars svg { display: block; width: 10.5rem; height: auto; overflow: visible; }
+.stars line { stroke: var(--accent); stroke-width: 1; opacity: .8; }
+.stars circle { fill: rgba(255,255,255,.35); }
+.stars circle.on { fill: var(--accent); }
+.stars circle:not(.on) { animation: twinkle 3.2s ease-in-out var(--d, 0s) infinite; }
+@keyframes twinkle { 50% { opacity: .35; } }
+html.still .stars circle { animation-play-state: paused; }
+
+/* Page head (H4): a gold line drawn by pen under the title */
+.page-title { position: relative; width: fit-content; max-width: 100%; }
+.pen-line { position: absolute; left: 0; right: 0; bottom: -.2em; width: 100%; height: .2em; overflow: visible; pointer-events: none; }
+.pen-line path { fill: none; stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.pen-line { clip-path: inset(0 100% 0 0); animation: pen 1.6s var(--ease) .35s forwards; }
+@keyframes pen { to { clip-path: inset(0 0 0 0); } }
+html.still .pen-line { animation: none; clip-path: none; }
+
+/* Device polish */
+html, body, .hero { overflow-x: clip; }                  /* the hero drawing may reach past the edge; it never makes the page scroll sideways */
+@media (max-width: 900px) and (min-width: 641px) {   /* tablets: the six links move into the menu, the header stays calm */
+    .topbar nav { display: none; }
+    .menu-btn { display: block; }
+}
+.hero-text .cv-link { padding-block: .35rem; }      /* at least 24 px tall to tap */
+@media (max-width: 640px) { .core .live { font-size: .7rem; } }
+@media (max-height: 500px) and (orientation: landscape) {   /* phone on its side: photo and text side by side, nothing cut */
+    .core { width: min(40vw, 70svh); }
+}
+footer a { display: inline-block; padding-block: .3rem; }
