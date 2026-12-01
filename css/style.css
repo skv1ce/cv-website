@@ -1525,4 +1525,6 @@ body.skim main img { filter: grayscale(1); opacity: .45; }
 /* No informative text below 12 px */
 .crumbs, .page-meta, .page-no, .tldr-k, .kicker, .seen-meter, .cor-cap, .tl-cap, .pager small, .more-pj small, .fact small, .pcard .no, .pcard .row { font-size: max(.75rem, 12px); }
 .core .live { font-size: max(.72rem, 12px); }
+/* Phones: the face is the first thing a visitor sees, so it gets more room */
+@media (max-width: 640px) { .core { width: min(78vw, 19rem, 40svh); } .portrait-wrap { width: 60%; } }
 .seen-tag, main .meta { font-size: max(.72rem, 12px) !important; }

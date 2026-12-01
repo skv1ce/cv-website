@@ -131,7 +131,7 @@
         }
         function draw(prog) {
             ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
-            var s = R * .3, ox = CX + R * .25 - 9.2 * s, oy = CY - 5.6 * s;
+            var s = R * (window.innerWidth < 640 ? .26 : .3), ox = CX + R * .25 - 9.2 * s, oy = CY - 5.6 * s;   // a little tighter on phones so it stays on screen
             ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(17,17,19,.3)';
             Q.forEach(function (q, i) {
                 var pp = clamp(prog * 6 - i, 0, 1); if (pp <= 0) return;
